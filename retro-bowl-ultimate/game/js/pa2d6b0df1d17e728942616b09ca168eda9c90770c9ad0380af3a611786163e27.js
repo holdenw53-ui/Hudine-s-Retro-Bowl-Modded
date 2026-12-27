@@ -225,7 +225,7 @@
   // is. Paint that team's color and name onto the generic turf.
   // Schools known for turf that isn't green.
   const TURF_COLORS = {'Boise State': '#0046ad', 'Eastern Washington': '#b10f2e', 'Eastern Michigan': '#7d8287'};
-  const CUSTOM_ENDZONE_STYLES = Object.freeze({
+  const SEC_ENDZONE_STYLES = Object.freeze({
     Alabama: {background: '#9e1b32', text: '#fff'},
     Arkansas: {background: '#9d2235', text: '#fff'},
     Auburn: {background: '#0c2340', text: '#e87722'},
@@ -241,8 +241,7 @@
     Tennessee: {checkerboard: true},
     Texas: {background: '#bf5700', text: '#fff'},
     'Texas A&M': {background: '#500000', text: '#fff'},
-    Vanderbilt: {background: '#000', text: '#866d4b'},
-    Wyoming: {background: '#ffc72c', text: '#492f24', mountains: true}
+    Vanderbilt: {background: '#000', text: '#866d4b'}
   });
   let teamRows;
   // lookup.csv names each field's logo and second color.
@@ -266,8 +265,8 @@
   // The stock field carries the game's own marks at both 30 yard lines and at
   // midfield. College fields show the home conference there instead.
   const STOCK_MARKS = [[401, 49], [401, 184], [901, 49], [901, 184]];
-  function paintCustomEndzone(ctx, zone, school, reservedLength = 0, direction = -1, logo = null) {
-    const style = CUSTOM_ENDZONE_STYLES[school];
+  function paintSecEndzone(ctx, zone, school, reservedLength = 0, direction = -1) {
+    const style = SEC_ENDZONE_STYLES[school];
     if (!style) return false;
 
     const border = 3;
@@ -306,62 +305,12 @@
     ctx.save();
     ctx.translate(zone.x + zone.w / 2, zone.y + zone.h / 2);
     ctx.rotate(direction * Math.PI / 2);
-    if (style.mountains) {
-      const halfLength = zone.h / 2 - 3;
-      const halfWidth = zone.w / 2 - 3;
-      const profile = [
-        [-halfLength, halfWidth], [-halfLength, 31], [-halfLength + 10, 25],
-        [-halfLength + 22, 34], [-halfLength + 34, 20],
-        [-halfLength + 48, 32], [-halfLength + 61, 18],
-        [-halfLength + 76, 35], [-halfLength + 91, 22],
-        [-halfLength + 107, 34], [-halfLength + 122, 19],
-        [-halfLength + 138, 33], [-halfLength + 151, 23],
-        [halfLength - 10, 32], [halfLength, 26], [halfLength, halfWidth]
-      ];
-      ctx.beginPath();
-      ctx.moveTo(profile[0][0], profile[0][1]);
-      for (const [x, y] of profile.slice(1)) ctx.lineTo(x, y);
-      ctx.closePath();
-      ctx.fillStyle = style.text;
-      ctx.fill();
-
-      ctx.strokeStyle = '#fff8dc';
-      ctx.lineWidth = 3;
-      ctx.lineJoin = 'miter';
-      for (const [peakX, peakY] of profile.slice(2, -2).filter((_, index) => index % 2 === 0)) {
-        ctx.beginPath();
-        ctx.moveTo(peakX - 6, peakY + 7);
-        ctx.lineTo(peakX, peakY);
-        ctx.lineTo(peakX + 6, peakY + 7);
-        ctx.stroke();
-      }
-
-      if (logo) {
-        const logoSize = Math.min(24, zone.w * 0.28);
-        for (const x of [-halfLength + 17, halfLength - 17]) {
-          ctx.save();
-          ctx.translate(x, 0);
-          if (x > 0) ctx.scale(-1, 1);
-          ctx.drawImage(logo, -logoSize / 2,
-            -zone.w * 0.08 - logoSize / 2, logoSize, logoSize);
-          ctx.restore();
-        }
-      }
-    }
     ctx.fillStyle = style.text;
     ctx.font = 'bold 40px RBUBoot, "Arial Narrow", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const logoSpace = style.mountains && logo ? 48 : 0;
-    const labelLength = Math.max(1, zone.h - 16 - reservedLength - logoSpace);
-    const labelX = -direction * reservedLength / 2;
-    const labelY = style.mountains ? -zone.w * 0.16 : 0;
-    if (style.mountains) {
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#fff8dc';
-      ctx.strokeText(school.toUpperCase(), labelX, labelY, labelLength);
-    }
-    ctx.fillText(school.toUpperCase(), labelX, labelY, labelLength);
+    const labelLength = Math.max(1, zone.h - 16 - reservedLength);
+    ctx.fillText(school.toUpperCase(), -direction * reservedLength / 2, 0, labelLength);
     ctx.restore();
     return true;
   }
@@ -419,12 +368,10 @@
       ctx.restore();
     }
     await paintConferenceMarks(ctx, art, !!(art && art.logo));
-    let fieldLogo = null;
     if (art && art.logo) {
       try {
-        fieldLogo = new Image();
-        await loadFieldImage(fieldLogo, 'html5game/logos/' + art.logo.split('/').map(encodeURIComponent).join('/'));
-        const logo = fieldLogo;
+        const logo = new Image();
+        await loadFieldImage(logo, 'html5game/logos/' + art.logo.split('/').map(encodeURIComponent).join('/'));
         const scale = Math.min(120 / logo.naturalWidth, 96 / logo.naturalHeight);
         const w = Math.round(logo.naturalWidth * scale), h = Math.round(logo.naturalHeight * scale);
         ctx.drawImage(logo, Math.round(fieldX + (fieldW - w) / 2), Math.round(fieldY + (LEFT_ENDZONE.h - h) / 2), w, h);
@@ -435,7 +382,7 @@
     for (const [zone, turn] of [[LEFT_ENDZONE, -1], [RIGHT_ENDZONE, 1]]) {
       const x = zone.x - FIELD_TILE_X, y = zone.y - FIRST_FIELD_ROW;
       const endzone = {x, y, w: zone.w, h: zone.h};
-      if (!paintCustomEndzone(ctx, endzone, school, 0, turn, fieldLogo)) {
+      if (!paintSecEndzone(ctx, endzone, school, 0, turn)) {
         ctx.fillStyle = `rgb(${r},${g},${b})`;
         ctx.fillRect(x, y, zone.w, zone.h);
         ctx.strokeStyle = art ? art.color2 : '#fff';
@@ -1038,11 +985,7 @@
 
   async function fetchTeamBowlEndzone(uid, role) {
     const school = rows.get(String(uid))?.[nameCol]?.trim();
-    if (CUSTOM_ENDZONE_STYLES[school]) {
-      if (school === 'Wyoming')
-        return await loadBowlImage('html5game/logos/Wyoming.png', 104, 104);
-      return null;
-    }
+    if (SEC_ENDZONE_STYLES[school]) return null;
     const file = bowlEndzoneName(uid);
     if (!file) {
       console.warn('[Field] No bowl endzone asset for ' + role + ' UID ' + uid);
@@ -1348,8 +1291,7 @@
     ctx.clip();
     ctx.imageSmoothingEnabled = false;
     const school = rows.get(String(uid))?.[nameCol]?.trim();
-    if (paintCustomEndzone(ctx, rect, school, cfpLength ? cfpLength + gap : 0,
-      direction, image)) {
+    if (paintSecEndzone(ctx, rect, school, cfpLength ? cfpLength + gap : 0, direction)) {
       if (cfpLength) {
         const badge = rasterizeBowlLogo(cfpLogo, cfpLength,
           Math.min(CFP_BADGE_WIDTH, rect.w - 2 * edge), direction);
