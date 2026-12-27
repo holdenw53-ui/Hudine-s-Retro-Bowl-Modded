@@ -225,6 +225,24 @@
   // is. Paint that team's color and name onto the generic turf.
   // Schools known for turf that isn't green.
   const TURF_COLORS = {'Boise State': '#0046ad', 'Eastern Washington': '#b10f2e', 'Eastern Michigan': '#7d8287'};
+  const SEC_ENDZONE_STYLES = Object.freeze({
+    Alabama: {background: '#9e1b32', text: '#fff'},
+    Arkansas: {background: '#9d2235', text: '#fff'},
+    Auburn: {background: '#0c2340', text: '#e87722'},
+    Florida: {background: '#fa4616', text: '#0021a5'},
+    Georgia: {background: '#ba0c2f', text: '#fff'},
+    Kentucky: {background: '#0033a0', text: '#fff'},
+    LSU: {background: '#461d7c', text: '#fdd023'},
+    'Ole Miss': {background: '#ce1126', text: '#fff'},
+    'Mississippi State': {background: '#660000', text: '#fff'},
+    Missouri: {background: '#000', text: '#f1b82d'},
+    Oklahoma: {background: '#841617', text: '#fff'},
+    'South Carolina': {background: '#73000a', text: '#fff'},
+    Tennessee: {checkerboard: true},
+    Texas: {background: '#bf5700', text: '#fff'},
+    'Texas A&M': {background: '#500000', text: '#fff'},
+    Vanderbilt: {background: '#000', text: '#866d4b'}
+  });
   let teamRows;
   // lookup.csv names each field's logo and second color.
   function teamArt(file) {
@@ -247,6 +265,56 @@
   // The stock field carries the game's own marks at both 30 yard lines and at
   // midfield. College fields show the home conference there instead.
   const STOCK_MARKS = [[401, 49], [401, 184], [901, 49], [901, 184]];
+  function paintSecEndzone(ctx, zone, school, reservedLength = 0, direction = -1) {
+    const style = SEC_ENDZONE_STYLES[school];
+    if (!style) return false;
+
+    const border = 3;
+    if (style.checkerboard) {
+      const columns = 6;
+      const rows = 10;
+      const cellSize = Math.min(
+        (zone.w - border * 2) / columns,
+        (zone.h - border * 2) / rows
+      );
+      const gridWidth = cellSize * columns;
+      const gridHeight = cellSize * rows;
+      const gridX = zone.x + (zone.w - gridWidth) / 2;
+      const gridY = zone.y + (zone.h - gridHeight) / 2;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(zone.x, zone.y, zone.w, zone.h);
+      ctx.fillStyle = '#ff8200';
+      for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++) {
+          if ((row + column) % 2 !== 0) continue;
+          const left = Math.round(gridX + column * cellSize);
+          const top = Math.round(gridY + row * cellSize);
+          const right = Math.round(gridX + (column + 1) * cellSize);
+          const bottom = Math.round(gridY + (row + 1) * cellSize);
+          ctx.fillRect(left, top, right - left, bottom - top);
+        }
+      }
+      return true;
+    }
+
+    ctx.fillStyle = style.background;
+    ctx.fillRect(zone.x, zone.y, zone.w, zone.h);
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(zone.x + 2, zone.y + 2, zone.w - 4, zone.h - 4);
+    ctx.save();
+    ctx.translate(zone.x + zone.w / 2, zone.y + zone.h / 2);
+    ctx.rotate(direction * Math.PI / 2);
+    ctx.fillStyle = style.text;
+    ctx.font = 'bold 40px RBUBoot, "Arial Narrow", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const labelLength = Math.max(1, zone.h - 16 - reservedLength);
+    ctx.fillText(school.toUpperCase(), -direction * reservedLength / 2, 0, labelLength);
+    ctx.restore();
+    return true;
+  }
+
   async function paintConferenceMarks(ctx, art, hasTeamLogo) {
     let logo = null;
     try {
@@ -311,51 +379,25 @@
         console.warn('[Field] Midfield logo unavailable for ' + school, error);
       }
     }
-    const isTennessee = school === 'Tennessee';
     for (const [zone, turn] of [[LEFT_ENDZONE, -1], [RIGHT_ENDZONE, 1]]) {
       const x = zone.x - FIELD_TILE_X, y = zone.y - FIRST_FIELD_ROW;
-      if (isTennessee) {
-        const border = 3;
-        const columns = 6;
-        const rows = 10;
-        const cellSize = Math.min(
-          (zone.w - border * 2) / columns,
-          (zone.h - border * 2) / rows
-        );
-        const gridWidth = cellSize * columns;
-        const gridHeight = cellSize * rows;
-        const gridX = x + (zone.w - gridWidth) / 2;
-        const gridY = y + (zone.h - gridHeight) / 2;
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(x, y, zone.w, zone.h);
-        ctx.fillStyle = '#ff8200';
-        for (let row = 0; row < rows; row++) {
-          for (let column = 0; column < columns; column++) {
-            if ((row + column) % 2 !== 0) continue;
-            const left = Math.round(gridX + column * cellSize);
-            const top = Math.round(gridY + row * cellSize);
-            const right = Math.round(gridX + (column + 1) * cellSize);
-            const bottom = Math.round(gridY + (row + 1) * cellSize);
-            ctx.fillRect(left, top, right - left, bottom - top);
-          }
-        }
-      } else {
+      const endzone = {x, y, w: zone.w, h: zone.h};
+      if (!paintSecEndzone(ctx, endzone, school, 0, turn)) {
         ctx.fillStyle = `rgb(${r},${g},${b})`;
         ctx.fillRect(x, y, zone.w, zone.h);
         ctx.strokeStyle = art ? art.color2 : '#fff';
         ctx.lineWidth = 6;
         ctx.strokeRect(x + 5, y + 5, zone.w - 10, zone.h - 10);
+        ctx.save();
+        ctx.translate(x + zone.w / 2, y + zone.h / 2);
+        ctx.rotate(turn * Math.PI / 2);
+        ctx.fillStyle = r * 0.3 + g * 0.6 + b * 0.1 > 160 ? '#111' : '#fff';
+        ctx.font = 'bold 40px "Arial Narrow", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(name, 0, 0, zone.h - 14);
+        ctx.restore();
       }
-      if (isTennessee) continue;
-      ctx.save();
-      ctx.translate(x + zone.w / 2, y + zone.h / 2);
-      ctx.rotate(turn * Math.PI / 2);
-      ctx.fillStyle = r * 0.3 + g * 0.6 + b * 0.1 > 160 ? '#111' : '#fff';
-      ctx.font = 'bold 40px "Arial Narrow", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(name, 0, 0, zone.h - 14);
-      ctx.restore();
     }
     return tile;
   }
@@ -689,7 +731,9 @@
   const headers = lines.shift().split('\t').map(s => s.trim().toLowerCase());
   const uidCol = headers.indexOf('uid');
   const fileCol = headers.indexOf('file');
-  if (uidCol < 0 || fileCol < 0) throw new Error('[Field] lookup.csv needs uid and file columns');
+  const nameCol = headers.indexOf('name');
+  if (uidCol < 0 || fileCol < 0 || nameCol < 0)
+    throw new Error('[Field] lookup.csv needs uid, name and file columns');
   const styleCol = headers.indexOf('style');
   const endzoneCol = headers.indexOf('endzone');
   const colorCol = headers.indexOf('color');
@@ -940,6 +984,8 @@
   }
 
   async function fetchTeamBowlEndzone(uid, role) {
+    const school = rows.get(String(uid))?.[nameCol]?.trim();
+    if (SEC_ENDZONE_STYLES[school]) return null;
     const file = bowlEndzoneName(uid);
     if (!file) {
       console.warn('[Field] No bowl endzone asset for ' + role + ' UID ' + uid);
@@ -1230,7 +1276,7 @@
     return rotated;
   }
 
-  function stampBowlEndzone(ctx, rect, image, cfpLogo, showCfpLogo, direction) {
+  function stampBowlEndzone(ctx, rect, image, cfpLogo, showCfpLogo, direction, uid) {
     const edge = 3;
     const gap = 4;
     const cfpLength = showCfpLogo && cfpLogo ? CFP_BADGE_LENGTH : 0;
@@ -1244,6 +1290,17 @@
     ctx.rect(rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2);
     ctx.clip();
     ctx.imageSmoothingEnabled = false;
+    const school = rows.get(String(uid))?.[nameCol]?.trim();
+    if (paintSecEndzone(ctx, rect, school, cfpLength ? cfpLength + gap : 0, direction)) {
+      if (cfpLength) {
+        const badge = rasterizeBowlLogo(cfpLogo, cfpLength,
+          Math.min(CFP_BADGE_WIDTH, rect.w - 2 * edge), direction);
+        ctx.drawImage(badge, Math.round(centerX - badge.width / 2),
+          Math.round(rect.y + rect.h - cfpLength - edge));
+      }
+      ctx.restore();
+      return;
+    }
     if (image) {
       const logo = rasterizeBowlLogo(image, teamLength,
         Math.min(image.naturalHeight, rect.w - 2 * edge), direction);
@@ -1357,7 +1414,8 @@
           ctx.fillStyle = teamColors(direction === -1 ? homeUid : awayUid).primary;
           ctx.fillRect(actual.x, actual.y, actual.w - 1, actual.h);
         }
-        stampBowlEndzone(ctx, actual, image, cfpImage, showCfpLogo, direction);
+        stampBowlEndzone(ctx, actual, image, cfpImage, showCfpLogo, direction,
+          direction === -1 ? homeUid : awayUid);
       }
     }
     return composed;
