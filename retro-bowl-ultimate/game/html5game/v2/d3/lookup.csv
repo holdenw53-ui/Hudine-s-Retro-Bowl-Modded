@@ -1,0 +1,241 @@
+uid	name	file	song	logo	color	teamtext	style	color2	endzone
+459	Buena Vista	d3/buena-vista.png		d3/buena-vista.png	006CAF	BV		005C39
+460	Central (Iowa)	d3/central-iowa.png		d3/central-iowa.png	006CAF	CI		005C39
+461	Coe	d3/coe.png		d3/coe.png	006CAF	C		005C39
+462	Dubuque	d3/dubuque.png		d3/dubuque.png	006CAF	D		005C39
+463	Loras	d3/loras.png		d3/loras.png	006CAF	L		005C39
+464	Luther	d3/luther.png		d3/luther.png	006CAF	L		005C39
+465	Nebraska Wesleyan	d3/nebraska-wesleyan.png		d3/nebraska-wesleyan.png	006CAF	NW		005C39
+466	Simpson	d3/simpson.png		d3/simpson.png	006CAF	S		005C39
+467	Wartburg	d3/wartburg.png		d3/wartburg.png	006CAF	W		005C39
+468	East Texas Baptist	d3/east-texas-baptist.png		d3/east-texas-baptist.png	004990	ETB		FB0B3F
+469	Hardin-Simmons	d3/hardin-simmons.png		d3/hardin-simmons.png	004990	HS		FB0B3F
+470	Howard Payne	d3/howard-payne.png		d3/howard-payne.png	004990	HP		FB0B3F
+471	Mary Hardin-Baylor	d3/mary-hardin-baylor.png		d3/mary-hardin-baylor.png	004990	MHB		FB0B3F
+472	McMurry	d3/mcmurry.png		d3/mcmurry.png	004990	M		FB0B3F
+473	Schreiner	d3/schreiner.png		d3/schreiner.png	004990	S		FB0B3F
+474	Carnegie Mellon	d3/carnegie-mellon.png		d3/carnegie-mellon.png	000000	CM		C4CFDA
+475	Dickinson	d3/dickinson.png		d3/dickinson.png	000000	D		C4CFDA
+476	Franklin & Marshall	d3/franklin-marshall.png		d3/franklin-marshall.png	000000	FM		C4CFDA
+477	Gettysburg	d3/gettysburg.png		d3/gettysburg.png	000000	G		C4CFDA
+478	Johns Hopkins	d3/johns-hopkins.png		d3/johns-hopkins.png	000000	JH		C4CFDA
+479	McDaniel	d3/mcdaniel.png		d3/mcdaniel.png	000000	M		C4CFDA
+480	Muhlenberg	d3/muhlenberg.png		d3/muhlenberg.png	000000	M		C4CFDA
+481	Ursinus	d3/ursinus.png		d3/ursinus.png	000000	U		C4CFDA
+482	Augustana (Illinois)	d3/augustana-illinois.png		d3/augustana-illinois.png	004A98	AI		020202
+483	Carroll (Wisconsin)	d3/carroll-wisconsin.png		d3/carroll-wisconsin.png	004A98	CW		020202
+484	Carthage	d3/carthage.png		d3/carthage.png	004A98	C		020202
+485	Elmhurst	d3/elmhurst.png		d3/elmhurst.png	004A98	E		020202
+486	Illinois Wesleyan	d3/illinois-wesleyan.png		d3/illinois-wesleyan.png	004A98	IW		020202
+487	Millikin	d3/millikin.png		d3/millikin.png	004A98	M		020202
+488	North Central (Illinois)	d3/north-central-illinois.png		d3/north-central-illinois.png	004A98	NCI		020202
+489	North Park	d3/north-park.png		d3/north-park.png	004A98	NP		020202
+490	Wheaton (Illinois)	d3/wheaton-illinois.png		d3/wheaton-illinois.png	004A98	WI		020202
+491	Curry	d3/curry.png		d3/curry.png	092041	C		A62139
+492	Endicott	d3/endicott.png		d3/endicott.png	092041	E		A62139
+493	Husson	d3/husson.png		d3/husson.png	092041	H		A62139
+494	Maine Maritime	d3/maine-maritime.png		d3/maine-maritime.png	092041	MM		A62139
+495	New England College	d3/new-england-college.png		d3/new-england-college.png	092041	NE		A62139
+496	Nichols	d3/nichols.png		d3/nichols.png	092041	N		A62139
+497	Western New England	d3/western-new-england.png		d3/western-new-england.png	092041	WNE		A62139
+498	Alfred	d3/alfred.png		d3/alfred.png	006BB7	A		FFD51D
+499	Alfred State	d3/alfred-state.png		d3/alfred-state.png	006BB7	A		FFD51D
+500	Brockport	d3/brockport.png		d3/brockport.png	006BB7	B		FFD51D
+501	Cortland	d3/cortland.png		d3/cortland.png	006BB7	C		FFD51D
+502	Hartwick	d3/hartwick.png		d3/hartwick.png	006BB7	H		FFD51D
+503	Morrisville	d3/morrisville.png		d3/morrisville.png	006BB7	M		FFD51D
+504	St. John Fisher	d3/st-john-fisher.png		d3/st-john-fisher.png	006BB7	SJF		FFD51D
+505	Utica	d3/utica.png		d3/utica.png	006BB7	U		FFD51D
+506	Anderson	d3/anderson.png		d3/anderson.png	002856	A		007853
+507	Bluffton	d3/bluffton.png		d3/bluffton.png	002856	B		007853
+508	Franklin	d3/franklin.png		d3/franklin.png	002856	F		007853
+509	Hanover	d3/hanover.png		d3/hanover.png	002856	H		007853
+510	Manchester	d3/manchester.png		d3/manchester.png	002856	M		007853
+511	Mount St. Joseph	d3/mount-st-joseph.png		d3/mount-st-joseph.png	002856	MSJ		007853
+512	Rose-Hulman	d3/rose-hulman.png		d3/rose-hulman.png	002856	RH		007853
+513	Catholic	d3/catholic.png		d3/catholic.png	003E7E	C		8A1F03
+514	Juniata	d3/juniata.png		d3/juniata.png	003E7E	J		8A1F03
+515	Lycoming	d3/lycoming.png		d3/lycoming.png	003E7E	L		8A1F03
+516	Moravian	d3/moravian.png		d3/moravian.png	003E7E	M		8A1F03
+517	Susquehanna	d3/susquehanna.png		d3/susquehanna.png	003E7E	S		8A1F03
+518	Western Connecticut	d3/western-connecticut.png		d3/western-connecticut.png	003E7E	WC		8A1F03
+519	Wilkes	d3/wilkes.png		d3/wilkes.png	003E7E	W		8A1F03
+520	Buffalo State	d3/buffalo-state.png		d3/buffalo-state.png	25326F	B		B11F26
+521	Hobart	d3/hobart.png		d3/hobart.png	25326F	H		B11F26
+522	Ithaca	d3/ithaca.png		d3/ithaca.png	25326F	I		B11F26
+523	Rochester	d3/rochester.png		d3/rochester.png	25326F	R		B11F26
+524	RPI	d3/rpi.png		d3/rpi.png	25326F	R		B11F26
+525	St. Lawrence	d3/st-lawrence.png		d3/st-lawrence.png	25326F	SL		B11F26
+526	Union	d3/union.png		d3/union.png	25326F	U		B11F26
+527	Bridgewater State	d3/bridgewater-state.png		d3/bridgewater-state.png	003777	B		DA0120
+528	Fitchburg State	d3/fitchburg-state.png		d3/fitchburg-state.png	003777	F		DA0120
+529	Framingham State	d3/framingham-state.png		d3/framingham-state.png	003777	F		DA0120
+530	Massachusetts Maritime	d3/massachusetts-maritime.png		d3/massachusetts-maritime.png	003777	MM		DA0120
+531	Plymouth State	d3/plymouth-state.png		d3/plymouth-state.png	003777	P		DA0120
+532	Westfield State	d3/westfield-state.png		d3/westfield-state.png	003777	W		DA0120
+533	Worcester State	d3/worcester-state.png		d3/worcester-state.png	003777	W		DA0120
+534	UMass Dartmouth	d3/umass-dartmouth.png		d3/umass-dartmouth.png	003777	UD		DA0120
+535	Adrian	d3/adrian.png		d3/adrian.png	00494A	A		87754B
+536	Albion	d3/albion.png		d3/albion.png	00494A	A		87754B
+537	Alma	d3/alma.png		d3/alma.png	00494A	A		87754B
+538	Calvin	d3/calvin.png		d3/calvin.png	00494A	C		87754B
+539	Hope	d3/hope.png		d3/hope.png	00494A	H		87754B
+540	Kalamazoo	d3/kalamazoo.png		d3/kalamazoo.png	00494A	K		87754B
+541	Olivet	d3/olivet.png		d3/olivet.png	00494A	O		87754B
+542	Trine	d3/trine.png		d3/trine.png	00494A	T		87754B
+543	Albright	d3/albright.png		d3/albright.png	263746	A		A89F87
+544	Alvernia	d3/alvernia.png		d3/alvernia.png	263746	A		A89F87
+545	Delaware Valley	d3/delaware-valley.png		d3/delaware-valley.png	263746	DV		A89F87
+546	Eastern	d3/eastern.png		d3/eastern.png	263746	E		A89F87
+547	Fairleigh Dickinson–Florham	d3/fairleigh-dickinson-florham.png		d3/fairleigh-dickinson-florham.png	263746	FDF		A89F87
+548	King’s	d3/king-s.png		d3/king-s.png	263746	KS		A89F87
+549	Lebanon Valley	d3/lebanon-valley.png		d3/lebanon-valley.png	263746	LV		A89F87
+550	Misericordia	d3/misericordia.png		d3/misericordia.png	263746	M		A89F87
+551	Stevenson	d3/stevenson.png		d3/stevenson.png	263746	S		A89F87
+552	Widener	d3/widener.png		d3/widener.png	263746	W		A89F87
+553	Beloit	d3/beloit.png		d3/beloit.png	231F20	B		BA8400
+554	Chicago	d3/chicago.png		d3/chicago.png	231F20	C		BA8400
+555	Cornell (Iowa)	d3/cornell-iowa.png		d3/cornell-iowa.png	231F20	CI		BA8400
+556	Grinnell	d3/grinnell.png		d3/grinnell.png	231F20	G		BA8400
+557	Illinois College	d3/illinois-college.png		d3/illinois-college.png	231F20	I		BA8400
+558	Knox	d3/knox.png		d3/knox.png	231F20	K		BA8400
+559	Lake Forest	d3/lake-forest.png		d3/lake-forest.png	231F20	LF		BA8400
+560	Lawrence	d3/lawrence.png		d3/lawrence.png	231F20	L		BA8400
+561	Monmouth (Illinois)	d3/monmouth-illinois.png		d3/monmouth-illinois.png	231F20	MI		BA8400
+562	Ripon	d3/ripon.png		d3/ripon.png	231F20	R		BA8400
+563	Augsburg	d3/augsburg.png		d3/augsburg.png	0076BE	A		085B44
+564	Bethel	d3/bethel.png		d3/bethel.png	0076BE	B		085B44
+565	Carleton	d3/carleton.png		d3/carleton.png	0076BE	C		085B44
+566	Concordia (Moorhead)	d3/concordia-moorhead.png		d3/concordia-moorhead.png	0076BE	CM		085B44
+567	Gustavus Adolphus	d3/gustavus-adolphus.png		d3/gustavus-adolphus.png	0076BE	GA		085B44
+568	Hamline	d3/hamline.png		d3/hamline.png	0076BE	H		085B44
+569	Macalester	d3/macalester.png		d3/macalester.png	0076BE	M		085B44
+570	Saint John’s (Minnesota)	d3/saint-john-s-minnesota.png		d3/saint-john-s-minnesota.png	0076BE	SJS		085B44
+571	St. Olaf	d3/st-olaf.png		d3/st-olaf.png	0076BE	SO		085B44
+572	St. Scholastica	d3/st-scholastica.png		d3/st-scholastica.png	0076BE	SS		085B44
+573	Amherst	d3/amherst.png		d3/amherst.png	006F53	A		FFFFFF
+574	Bates	d3/bates.png		d3/bates.png	006F53	B		FFFFFF
+575	Bowdoin	d3/bowdoin.png		d3/bowdoin.png	006F53	B		FFFFFF
+576	Colby	d3/colby.png		d3/colby.png	006F53	C		FFFFFF
+577	Hamilton	d3/hamilton.png		d3/hamilton.png	006F53	H		FFFFFF
+578	Middlebury	d3/middlebury.png		d3/middlebury.png	006F53	M		FFFFFF
+579	Trinity (Connecticut)	d3/trinity-connecticut.png		d3/trinity-connecticut.png	006F53	TC		FFFFFF
+580	Tufts	d3/tufts.png		d3/tufts.png	006F53	T		FFFFFF
+581	Wesleyan	d3/wesleyan.png		d3/wesleyan.png	006F53	W		FFFFFF
+582	Williams	d3/williams.png		d3/williams.png	006F53	W		FFFFFF
+583	Coast Guard	d3/coast-guard.png		d3/coast-guard.png	002D58	CG		FFFFFF
+584	Merchant Marine	d3/merchant-marine.png		d3/merchant-marine.png	002D58	MM		FFFFFF
+585	MIT	d3/mit.png		d3/mit.png	002D58	M		FFFFFF
+586	Norwich	d3/norwich.png		d3/norwich.png	002D58	N		FFFFFF
+587	Salve Regina	d3/salve-regina.png		d3/salve-regina.png	002D58	SR		FFFFFF
+588	Springfield	d3/springfield.png		d3/springfield.png	002D58	S		FFFFFF
+589	SUNY Maritime	d3/suny-maritime.png		d3/suny-maritime.png	002D58	SM		FFFFFF
+590	WPI	d3/wpi.png		d3/wpi.png	002D58	W		FFFFFF
+591	Christopher Newport	d3/christopher-newport.png		d3/christopher-newport.png	0E436B	CN		AB9B56
+592	Kean	d3/kean.png		d3/kean.png	0E436B	K		AB9B56
+593	Montclair State	d3/montclair-state.png		d3/montclair-state.png	0E436B	M		AB9B56
+594	Rowan	d3/rowan.png		d3/rowan.png	0E436B	R		AB9B56
+595	Salisbury	d3/salisbury.png		d3/salisbury.png	0E436B	S		AB9B56
+596	Vermont State–Castleton	d3/vermont-state-castleton.png		d3/vermont-state-castleton.png	0E436B	VC		AB9B56
+597	William Paterson	d3/william-paterson.png		d3/william-paterson.png	0E436B	WP		AB9B56
+598	Denison	d3/denison.png		d3/denison.png	0054C9	D		FF151F
+599	DePauw	d3/depauw.png		d3/depauw.png	0054C9	D		FF151F
+600	Kenyon	d3/kenyon.png		d3/kenyon.png	0054C9	K		FF151F
+601	Oberlin	d3/oberlin.png		d3/oberlin.png	0054C9	O		FF151F
+602	Ohio Wesleyan	d3/ohio-wesleyan.png		d3/ohio-wesleyan.png	0054C9	OW		FF151F
+603	Wabash	d3/wabash.png		d3/wabash.png	0054C9	W		FF151F
+604	Wittenberg	d3/wittenberg.png		d3/wittenberg.png	0054C9	W		FF151F
+605	Wooster	d3/wooster.png		d3/wooster.png	0054C9	W		FF151F
+606	Aurora	d3/aurora.png		d3/aurora.png	B2A77E	A		000000
+607	Benedictine (Illinois)	d3/benedictine-illinois.png		d3/benedictine-illinois.png	B2A77E	BI		000000
+608	Concordia (Chicago)	d3/concordia-chicago.png		d3/concordia-chicago.png	B2A77E	CC		000000
+609	Concordia (Wisconsin)	d3/concordia-wisconsin.png		d3/concordia-wisconsin.png	B2A77E	CW		000000
+610	Eureka	d3/eureka.png		d3/eureka.png	B2A77E	E		000000
+611	Lakeland	d3/lakeland.png		d3/lakeland.png	B2A77E	L		000000
+612	Rockford	d3/rockford.png		d3/rockford.png	B2A77E	R		000000
+613	St. Norbert	d3/st-norbert.png		d3/st-norbert.png	B2A77E	SN		000000
+614	Wisconsin Lutheran	d3/wisconsin-lutheran.png		d3/wisconsin-lutheran.png	B2A77E	WL		000000
+615	George Fox	d3/george-fox.png		d3/george-fox.png	153E35	GF		9E8959
+616	Lewis & Clark	d3/lewis-clark.png		d3/lewis-clark.png	153E35	LC		9E8959
+617	Linfield	d3/linfield.png		d3/linfield.png	153E35	L		9E8959
+618	Pacific (Oregon)	d3/pacific-oregon.png		d3/pacific-oregon.png	153E35	PO		9E8959
+619	Pacific Lutheran	d3/pacific-lutheran.png		d3/pacific-lutheran.png	153E35	PL		9E8959
+620	Puget Sound	d3/puget-sound.png		d3/puget-sound.png	153E35	PS		9E8959
+621	Whitworth	d3/whitworth.png		d3/whitworth.png	153E35	W		9E8959
+622	Willamette	d3/willamette.png		d3/willamette.png	153E35	W		9E8959
+623	Baldwin Wallace	d3/baldwin-wallace.png		d3/baldwin-wallace.png	010101	BW		FDDA24
+624	Capital	d3/capital.png		d3/capital.png	010101	C		FDDA24
+625	Heidelberg	d3/heidelberg.png		d3/heidelberg.png	010101	H		FDDA24
+626	John Carroll	d3/john-carroll.png		d3/john-carroll.png	010101	JC		FDDA24
+627	Marietta	d3/marietta.png		d3/marietta.png	010101	M		FDDA24
+628	Mount Union	d3/mount-union.png		d3/mount-union.png	010101	MU		FDDA24
+629	Muskingum	d3/muskingum.png		d3/muskingum.png	010101	M		FDDA24
+630	Ohio Northern	d3/ohio-northern.png		d3/ohio-northern.png	010101	ON		FDDA24
+631	Otterbein	d3/otterbein.png		d3/otterbein.png	010101	O		FDDA24
+632	Wilmington	d3/wilmington.png		d3/wilmington.png	010101	W		FDDA24
+633	Averett	d3/averett.png		d3/averett.png	005AAB	A		EC151E
+634	Bridgewater (Virginia)	d3/bridgewater-virginia.png		d3/bridgewater-virginia.png	005AAB	BV		EC151E
+635	Ferrum	d3/ferrum.png		d3/ferrum.png	005AAB	F		EC151E
+636	Guilford	d3/guilford.png		d3/guilford.png	005AAB	G		EC151E
+637	Hampden-Sydney	d3/hampden-sydney.png		d3/hampden-sydney.png	005AAB	HS		EC151E
+638	Randolph-Macon	d3/randolph-macon.png		d3/randolph-macon.png	005AAB	RM		EC151E
+639	Roanoke	d3/roanoke.png		d3/roanoke.png	005AAB	R		EC151E
+640	Shenandoah	d3/shenandoah.png		d3/shenandoah.png	005AAB	S		EC151E
+641	Washington & Lee	d3/washington-lee.png		d3/washington-lee.png	005AAB	WL		EC151E
+642	Allegheny	d3/allegheny.png		d3/allegheny.png	2E3144	A		E2D495
+643	Bethany	d3/bethany.png		d3/bethany.png	2E3144	B		E2D495
+644	Case Western Reserve	d3/case-western-reserve.png		d3/case-western-reserve.png	2E3144	CWR		E2D495
+645	Geneva	d3/geneva.png		d3/geneva.png	2E3144	G		E2D495
+646	Grove City	d3/grove-city.png		d3/grove-city.png	2E3144	GC		E2D495
+647	Hiram	d3/hiram.png		d3/hiram.png	2E3144	H		E2D495
+648	Saint Francis (Pennsylvania)	d3/saint-francis-pennsylvania.png		d3/saint-francis-pennsylvania.png	2E3144	SFP		E2D495
+649	Saint Vincent	d3/saint-vincent.png		d3/saint-vincent.png	2E3144	SV		E2D495
+650	Thiel	d3/thiel.png		d3/thiel.png	2E3144	T		E2D495
+651	Washington & Jefferson	d3/washington-jefferson.png		d3/washington-jefferson.png	2E3144	WJ		E2D495
+652	Waynesburg	d3/waynesburg.png		d3/waynesburg.png	2E3144	W		E2D495
+653	Westminster (Pennsylvania)	d3/westminster-pennsylvania.png		d3/westminster-pennsylvania.png	2E3144	WP		E2D495
+654	Berry	d3/berry.png		d3/berry.png	1226AA	B		323E48
+655	Centre	d3/centre.png		d3/centre.png	1226AA	C		323E48
+656	Maryville (Tennessee)	d3/maryville-tennessee.png		d3/maryville-tennessee.png	1226AA	MT		323E48
+657	Millsaps	d3/millsaps.png		d3/millsaps.png	1226AA	M		323E48
+658	Rhodes	d3/rhodes.png		d3/rhodes.png	1226AA	R		323E48
+659	Sewanee	d3/sewanee.png		d3/sewanee.png	1226AA	S		323E48
+660	Southwestern	d3/southwestern.png		d3/southwestern.png	1226AA	S		323E48
+661	Trinity (Texas)	d3/trinity-texas.png		d3/trinity-texas.png	1226AA	TT		323E48
+662	Azusa Pacific	d3/azusa-pacific.png		d3/azusa-pacific.png	65B2E8	AP		231F20
+663	California Lutheran	d3/california-lutheran.png		d3/california-lutheran.png	65B2E8	CL		231F20
+664	Chapman	d3/chapman.png		d3/chapman.png	65B2E8	C		231F20
+665	Claremont-Mudd-Scripps	d3/claremont-mudd-scripps.png		d3/claremont-mudd-scripps.png	65B2E8	CMS		231F20
+666	La Verne	d3/la-verne.png		d3/la-verne.png	65B2E8	LV		231F20
+667	Pomona-Pitzer	d3/pomona-pitzer.png		d3/pomona-pitzer.png	65B2E8	PP		231F20
+668	Redlands	d3/redlands.png		d3/redlands.png	65B2E8	R		231F20
+669	Whittier	d3/whittier.png		d3/whittier.png	65B2E8	W		231F20
+670	Austin	d3/austin.png		d3/austin.png	0F2B63	A		EBA511
+671	Centenary	d3/centenary.png		d3/centenary.png	0F2B63	C		EBA511
+672	Gallaudet	d3/gallaudet.png		d3/gallaudet.png	0F2B63	G		EBA511
+673	Hendrix	d3/hendrix.png		d3/hendrix.png	0F2B63	H		EBA511
+674	Lyon	d3/lyon.png		d3/lyon.png	0F2B63	L		EBA511
+675	Texas Lutheran	d3/texas-lutheran.png		d3/texas-lutheran.png	0F2B63	TL		EBA511
+676	Crown	d3/crown.png		d3/crown.png	000000	C		6DD1E7
+677	Greenville	d3/greenville.png		d3/greenville.png	000000	G		6DD1E7
+678	Martin Luther	d3/martin-luther.png		d3/martin-luther.png	000000	ML		6DD1E7
+679	Minnesota Morris	d3/minnesota-morris.png		d3/minnesota-morris.png	000000	MM		6DD1E7
+680	Northwestern (Minnesota)	d3/northwestern-minnesota.png		d3/northwestern-minnesota.png	000000	NM		6DD1E7
+681	Westminster (Missouri)	d3/westminster-missouri.png		d3/westminster-missouri.png	000000	WM		6DD1E7
+682	Belhaven	d3/belhaven.png		d3/belhaven.png	081F40	B		C5203E
+683	Brevard	d3/brevard.png		d3/brevard.png	081F40	B		C5203E
+684	Greensboro	d3/greensboro.png		d3/greensboro.png	081F40	G		C5203E
+685	Huntingdon	d3/huntingdon.png		d3/huntingdon.png	081F40	H		C5203E
+686	LaGrange	d3/lagrange.png		d3/lagrange.png	081F40	L		C5203E
+687	Methodist	d3/methodist.png		d3/methodist.png	081F40	M		C5203E
+688	North Carolina Wesleyan	d3/north-carolina-wesleyan.png		d3/north-carolina-wesleyan.png	081F40	NCW		C5203E
+689	Southern Virginia	d3/southern-virginia.png		d3/southern-virginia.png	081F40	SV		C5203E
+690	Wisconsin–Eau Claire	d3/wisconsin-eau-claire.png		d3/wisconsin-eau-claire.png	0055A5	WEC		ED1B2F
+691	Wisconsin–La Crosse	d3/wisconsin-la-crosse.png		d3/wisconsin-la-crosse.png	0055A5	WLC		ED1B2F
+692	Wisconsin–Oshkosh	d3/wisconsin-oshkosh.png		d3/wisconsin-oshkosh.png	0055A5	WO		ED1B2F
+693	Wisconsin–Platteville	d3/wisconsin-platteville.png		d3/wisconsin-platteville.png	0055A5	WP		ED1B2F
+694	Wisconsin–River Falls	d3/wisconsin-river-falls.png		d3/wisconsin-river-falls.png	0055A5	WRF		ED1B2F
+695	Wisconsin–Stevens Point	d3/wisconsin-stevens-point.png		d3/wisconsin-stevens-point.png	0055A5	WSP		ED1B2F
+696	Wisconsin–Stout	d3/wisconsin-stout.png		d3/wisconsin-stout.png	0055A5	WS		ED1B2F
+697	Wisconsin–Whitewater	d3/wisconsin-whitewater.png		d3/wisconsin-whitewater.png	0055A5	WW		ED1B2F
+698	Keystone	d3/keystone.png		d3/keystone.png	1F4E79	K		FFFFFF

@@ -76,7 +76,7 @@
   var collegeData={}, collegeLoad=null;
   function loadCollegeData(){
     if(collegeLoad)return collegeLoad;
-    collegeLoad=Promise.all(['html5game/v2/lookup.csv','html5game/v2/d2/lookup.csv'].map(function(url){
+    collegeLoad=Promise.all(['html5game/v2/lookup.csv','html5game/v2/d2/lookup.csv','html5game/v2/d3/lookup.csv'].map(function(url){
       return root.fetch(url,{credentials:'same-origin'}).then(function(res){return res.ok?res.text():'';}).then(function(csv){
         var lines=csv.replace(/\r/g,'').split('\n'),head=lines.shift().split('\t');
         var id=head.indexOf('uid'),name=head.indexOf('name'),mascot=head.indexOf('teamtext'),logo=head.indexOf('logo');

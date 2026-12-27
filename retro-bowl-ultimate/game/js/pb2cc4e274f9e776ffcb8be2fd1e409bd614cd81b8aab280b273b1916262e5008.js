@@ -268,7 +268,7 @@
   function loadLogos() {
     if (logos) return Promise.resolve(logos);
     var map = {};
-    return Promise.all(['html5game/v2/lookup.csv', 'html5game/v2/d2/lookup.csv'].map(function (src) {
+    return Promise.all(['html5game/v2/lookup.csv', 'html5game/v2/d2/lookup.csv', 'html5game/v2/d3/lookup.csv'].map(function (src) {
       return fetch(src, {credentials: 'same-origin'}).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
         var lines = t.replace(/\r/g, '').split('\n'), head = (lines.shift() || '').split('\t').map(function (s) { return s.toLowerCase(); });
         var iu = head.indexOf('uid'), il = head.indexOf('logo');

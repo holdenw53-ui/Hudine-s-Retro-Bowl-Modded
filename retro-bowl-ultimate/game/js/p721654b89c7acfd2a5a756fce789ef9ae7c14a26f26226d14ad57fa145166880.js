@@ -2,7 +2,7 @@
  * RBC27 team picker: the game's own way to choose a school (Exhibition >
  * CHANGE TEAM), for HTML screens that used to show a browser dropdown.
  *
- *   step 1  division row (FBS / FCS / D2) and that division's conferences
+ *   step 1  division row (FBS / FCS / D2 / D3) and that division's conferences
  *   step 2  the conference (gold) and its schools as team-colour tiles
  *
  * It opens on step 2 for the school already picked (one tap to change
@@ -11,7 +11,7 @@
  * RBC27TeamPicker.open({
  *   title:    'CHANGE TEAM',
  *   teams:    {uid: {name, conference}},       schools that may be picked
- *   confs:    {id: {name, tla, tier}},         tier 1 FBS, 2 FCS, 3 D2
+ *   confs:    {id: {name, tla, tier}},         tier 1 FBS, 2 FCS, 3 D2, 4 D3
  *   conferenceTabs: true,                     optional direct AFC/NFC tabs for pro tiles with team.color
  *   selected: uid,                             marked with a gold line
  *   onPick:   function (uid) {},               called once, then it closes
@@ -30,12 +30,12 @@
   if (!UI) return;
   var at = UI.at;
 
-  var DIVISIONS = [[1, 'FBS'], [2, 'FCS'], [3, 'D2']];
+  var DIVISIONS = [[1, 'FBS'], [2, 'FCS'], [3, 'D2'], [4, 'D3']];
   var PER_PAGE = 16;   // 4 x 4 tiles, like the game's conference page
 
   // School colours from the same lookups the online lobby and team menus read.
   var colors = {};
-  ['html5game/v2/lookup.csv', 'html5game/v2/d2/lookup.csv'].forEach(function (src) {
+  ['html5game/v2/lookup.csv', 'html5game/v2/d2/lookup.csv', 'html5game/v2/d3/lookup.csv'].forEach(function (src) {
     try {
       root.fetch(src).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
         var rows = t.replace(/\r/g, '').split('\n'), head = (rows.shift() || '').split('\t');

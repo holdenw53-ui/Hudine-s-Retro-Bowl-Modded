@@ -36,7 +36,8 @@
     if(loadPromise)return loadPromise;
     loadPromise=(async()=>{
       for(const url of ["html5game/v2/uniforms_default_CO.txt",
-                        "html5game/v2/d2/uniforms_default_CO.txt"]){
+                        "html5game/v2/d2/uniforms_default_CO.txt",
+                        "html5game/v2/d3/uniforms_default_CO.txt"]){
         let response;
         try{response=await fetch(url,{credentials:"same-origin",cache:"force-cache"});}
         catch(_){continue;}

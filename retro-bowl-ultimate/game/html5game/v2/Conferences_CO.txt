@@ -52,3 +52,33 @@ uid	name	tla	div_0_name	div_1_name	tier	divisions	active	real_life_tier_name	rea
 54	Mid-America Intercollegiate Athletics Association	MIAA	D2	Not Used	3	1	1	D2	Mid-America Intercollegiate Athletics Association	1	end_season
 55	Rocky Mountain Athletic Conference	RMAC	D2	Not Used	3	1	1	D2	Rocky Mountain Athletic Conference	1	end_season
 56	D2 Independents	IND	D2	Not Used	3	1	1	D2	D2 Independents	1	end_season
+57	American Rivers Conference	ARC	D3	Not Used	4	1	1	D3	American Rivers Conference	1	champ
+58	American Southwest Conference	ASC	D3	Not Used	4	1	1	D3	American Southwest Conference	1	end_season
+59	Centennial Conference	CC	D3	Not Used	4	1	1	D3	Centennial Conference	1	champ
+60	College Conference of Illinois & Wisconsin (CCIW)	CCIW	D3	Not Used	4	1	1	D3	College Conference of Illinois & Wisconsin (CCIW)	1	champ
+61	Conference of New England	CNE	D3	Not Used	4	1	1	D3	Conference of New England	1	end_season
+62	Empire 8	E8	D3	Not Used	4	1	1	D3	Empire 8	1	champ
+63	Heartland Collegiate Athletic Conference	HCAC	D3	Not Used	4	1	1	D3	Heartland Collegiate Athletic Conference	1	end_season
+64	Landmark Conference	LAND	D3	Not Used	4	1	1	D3	Landmark Conference	1	end_season
+65	Liberty League	LL	D3	Not Used	4	1	1	D3	Liberty League	1	end_season
+66	Massachusetts State Collegiate Athletic Conference	MASCAC	D3	Not Used	4	1	1	D3	Massachusetts State Collegiate Athletic Conference	1	champ
+67	Michigan Intercollegiate Athletic Association (MIAA)	MIAA	D3	Not Used	4	1	1	D3	Michigan Intercollegiate Athletic Association (MIAA)	1	champ
+68	Middle Atlantic Conference	MAC	D3	Not Used	4	1	1	D3	Middle Atlantic Conference	1	champ
+69	Midwest Conference	MWC	D3	Not Used	4	1	1	D3	Midwest Conference	1	champ
+70	Minnesota Intercollegiate Athletic Conference (MIAC)	MIAC	D3	Not Used	4	1	1	D3	Minnesota Intercollegiate Athletic Conference (MIAC)	1	champ
+71	New England Small College Athletic Conference (NESCAC)	NESCAC	D3	Not Used	4	1	1	D3	New England Small College Athletic Conference (NESCAC)	1	champ
+72	New England Women’s and Men’s Athletic Conference (NEWMAC)	NEWMAC	D3	Not Used	4	1	1	D3	New England Women’s and Men’s Athletic Conference (NEWMAC)	1	champ
+73	New Jersey Athletic Conference (NJAC)	NJAC	D3	Not Used	4	1	1	D3	New Jersey Athletic Conference (NJAC)	1	end_season
+74	North Coast Athletic Conference (NCAC)	NCAC	D3	Not Used	4	1	1	D3	North Coast Athletic Conference (NCAC)	1	champ
+75	Northern Athletics Collegiate Conference (NACC)	NACC	D3	Not Used	4	1	1	D3	Northern Athletics Collegiate Conference (NACC)	1	champ
+76	Northwest Conference	NWC	D3	Not Used	4	1	1	D3	Northwest Conference	1	champ
+77	Ohio Athletic Conference (OAC)	OAC	D3	Not Used	4	1	1	D3	Ohio Athletic Conference (OAC)	1	champ
+78	Old Dominion Athletic Conference (ODAC)	ODAC	D3	Not Used	4	1	1	D3	Old Dominion Athletic Conference (ODAC)	1	champ
+79	Presidents’ Athletic Conference (PAC)	PAC	D3	Not Used	4	1	1	D3	Presidents’ Athletic Conference (PAC)	1	champ
+80	Southern Athletic Association (SAA)	SAA	D3	Not Used	4	1	1	D3	Southern Athletic Association (SAA)	1	champ
+81	Southern California Intercollegiate Athletic Conference (SCIAC)	SCIAC	D3	Not Used	4	1	1	D3	Southern California Intercollegiate Athletic Conference (SCIAC)	1	champ
+82	Southern Collegiate Athletic Conference (SCAC)	SCAC	D3	Not Used	4	1	1	D3	Southern Collegiate Athletic Conference (SCAC)	1	end_season
+83	Upper Midwest Athletic Conference (UMAC)	UMAC	D3	Not Used	4	1	1	D3	Upper Midwest Athletic Conference (UMAC)	1	end_season
+84	USA South Athletic Conference	USAS	D3	Not Used	4	1	1	D3	USA South Athletic Conference	1	champ
+85	Wisconsin Intercollegiate Athletic Conference (WIAC)	WIAC	D3	Not Used	4	1	1	D3	Wisconsin Intercollegiate Athletic Conference (WIAC)	1	champ
+86	D3 Independents	IND	D3	Not Used	4	1	1	D3	D3 Independents	1	end_season

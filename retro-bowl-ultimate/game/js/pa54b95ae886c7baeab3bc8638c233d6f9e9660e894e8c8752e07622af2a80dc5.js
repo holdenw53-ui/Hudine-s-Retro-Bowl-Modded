@@ -43,6 +43,12 @@ function extendData(data,inst){
       data.gmlsubdivisions[3]=native||{gmlname:"D2"};
     }
     data.gmlsubdivisions[3].gmlname="D2";
+    if(!data.gmlsubdivisions[4]){
+      var d3native=makeNative(inst,
+        "gml_Script____struct___139_s_custom_data_template_gml_GlobalScript_s_college_custom_data",["D3"]);
+      data.gmlsubdivisions[4]=d3native||{gmlname:"D3"};
+    }
+    data.gmlsubdivisions[4].gmlname="D3";
   }
   return data;
 }
@@ -61,20 +67,24 @@ if(typeof root.gml_Script_s_custom_data_template==="function"){
 if(typeof root.gml_Script_s_get_subdiv_name==="function"){
   var origName=root.gml_Script_s_get_subdiv_name;
   replace("gml_Script_s_get_subdiv_name",function(inst,other,tier){
-    return Number(tier)===3?"D2":origName.apply(this,arguments);
+    if(Number(tier)===3)return "D2";
+    if(Number(tier)===4)return "D3";
+    return origName.apply(this,arguments);
   });
 }
 if(typeof root.gml_Script_s_get_custom_data_subdivision==="function"){
   var originalCustomSubdivision=root.gml_Script_s_get_custom_data_subdivision;
   replace("gml_Script_s_get_custom_data_subdivision",function(inst,other,tier){
-    if(Number(tier)!==3)return originalCustomSubdivision.apply(this,arguments);
+    if(Number(tier)!==3&&Number(tier)!==4)return originalCustomSubdivision.apply(this,arguments);
+    var wanted=Number(tier);
+    var label=wanted===4?"D3":"D2";
     var master=null;
     try{master=root.yyInst(inst,other,root.YYASSET_REF(0x00000062));}catch(_){}
     if(master&&master.gmlcustom_data){
       extendData(master.gmlcustom_data,inst);
-      return master.gmlcustom_data.gmlsubdivisions[3];
+      return master.gmlcustom_data.gmlsubdivisions[wanted];
     }
-    return {gmlname:"D2"};
+    return {gmlname:label};
   });
 }
 function ensureRankings(inst,other){
@@ -84,10 +94,14 @@ function ensureRankings(inst,other){
       master=root.yyInst(inst,other,root.global.gmlg_m);}catch(_){}
     if(!master&&typeof root.YYASSET_REF==="function")
       master=root.yyInst(inst,other,root.YYASSET_REF(0x00000062));
-    if(master&&Array.isArray(master.gmlsubdiv_data)&&!master.gmlsubdiv_data[3]){
-      master.gmlsubdiv_data[3]=makeNative(master,
-        "gml_Script____struct___178_s_reset_competitions_and_subdivisions_pools_and_rankings_gml_GlobalScript_s_college_competitions",[])||
-        {gmlrankings:[],gmlrankings_week:0,gmlrankings_week_done:0};
+    if(master&&Array.isArray(master.gmlsubdiv_data)){
+      [3,4].forEach(function(tier){
+        if(!master.gmlsubdiv_data[tier]){
+          master.gmlsubdiv_data[tier]=makeNative(master,
+            "gml_Script____struct___178_s_reset_competitions_and_subdivisions_pools_and_rankings_gml_GlobalScript_s_college_competitions",[])||
+            {gmlrankings:[],gmlrankings_week:0,gmlrankings_week_done:0};
+        }
+      });
     }
     return master;
   }catch(e){console.warn("[D2] Ranking initialization deferred",e);return null;}
@@ -117,7 +131,7 @@ if(typeof root.gml_Script_s_competitions_status_update==="function"){
 if(typeof root.gml_Script_s_subdivision_update_rankings==="function"){
   var originalD2Rank=root.gml_Script_s_subdivision_update_rankings;
   replace("gml_Script_s_subdivision_update_rankings",function(inst,other,tier){
-    if(Number(tier)===3)ensureRankings(inst,other);
+    if(Number(tier)===3||Number(tier)===4)ensureRankings(inst,other);
     return originalD2Rank.apply(this,arguments);
   });
 }

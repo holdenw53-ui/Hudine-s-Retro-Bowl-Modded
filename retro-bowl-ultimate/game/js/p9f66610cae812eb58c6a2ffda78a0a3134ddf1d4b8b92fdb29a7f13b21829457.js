@@ -295,7 +295,7 @@
   async function loadTeams() {
     if (state.teams) return state.teams;
     const map = new Map();
-    for (const src of ["html5game/v2/lookup.csv", "html5game/v2/d2/lookup.csv"]) {
+    for (const src of ["html5game/v2/lookup.csv", "html5game/v2/d2/lookup.csv", "html5game/v2/d3/lookup.csv"]) {
       try {
         const res = await fetch(src, { credentials: "same-origin" });
         if (!res.ok) continue;
