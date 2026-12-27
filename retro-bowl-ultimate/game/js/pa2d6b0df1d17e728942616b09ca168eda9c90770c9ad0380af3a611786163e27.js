@@ -311,13 +311,42 @@
         console.warn('[Field] Midfield logo unavailable for ' + school, error);
       }
     }
+    const isTennessee = school === 'Tennessee';
     for (const [zone, turn] of [[LEFT_ENDZONE, -1], [RIGHT_ENDZONE, 1]]) {
       const x = zone.x - FIELD_TILE_X, y = zone.y - FIRST_FIELD_ROW;
-      ctx.fillStyle = `rgb(${r},${g},${b})`;
-      ctx.fillRect(x, y, zone.w, zone.h);
-      ctx.strokeStyle = art ? art.color2 : '#fff';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(x + 5, y + 5, zone.w - 10, zone.h - 10);
+      if (isTennessee) {
+        const border = 3;
+        const columns = 6;
+        const rows = 10;
+        const cellSize = Math.min(
+          (zone.w - border * 2) / columns,
+          (zone.h - border * 2) / rows
+        );
+        const gridWidth = cellSize * columns;
+        const gridHeight = cellSize * rows;
+        const gridX = x + (zone.w - gridWidth) / 2;
+        const gridY = y + (zone.h - gridHeight) / 2;
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(x, y, zone.w, zone.h);
+        ctx.fillStyle = '#ff8200';
+        for (let row = 0; row < rows; row++) {
+          for (let column = 0; column < columns; column++) {
+            if ((row + column) % 2 !== 0) continue;
+            const left = Math.round(gridX + column * cellSize);
+            const top = Math.round(gridY + row * cellSize);
+            const right = Math.round(gridX + (column + 1) * cellSize);
+            const bottom = Math.round(gridY + (row + 1) * cellSize);
+            ctx.fillRect(left, top, right - left, bottom - top);
+          }
+        }
+      } else {
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fillRect(x, y, zone.w, zone.h);
+        ctx.strokeStyle = art ? art.color2 : '#fff';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(x + 5, y + 5, zone.w - 10, zone.h - 10);
+      }
+      if (isTennessee) continue;
       ctx.save();
       ctx.translate(x + zone.w / 2, y + zone.h / 2);
       ctx.rotate(turn * Math.PI / 2);
