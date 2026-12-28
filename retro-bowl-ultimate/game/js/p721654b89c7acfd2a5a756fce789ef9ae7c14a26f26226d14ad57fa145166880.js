@@ -50,7 +50,7 @@
   function color(uid) { return colors[uid] || null; }
 
   var css = document.createElement('style');
-  css.textContent = '#rbc-tpick{--rbc-ui-fill:var(--rbu-fill,#0b3069);z-index:99995}' +
+  css.textContent = '#rbc-tpick{--rbc-ui-fill:var(--rbu-fill,#0b3069);--rbc-gp:min(100vw / 480,100dvh / 270);z-index:99995}' +
     '#rbc-tpick .rbc-ui-tile{letter-spacing:0!important}#rbc-tpick .rbc-ui-tile .tn{max-width:100%;padding:0 ' + UI.gp(3) + ';line-height:1.15}' +
     '#rbc-tpick .conf-card{padding-left:' + UI.gp(30) + ';padding-right:' + UI.gp(4) + ';white-space:normal}' +
     '#rbc-tpick .conf-card .tn{padding:0}' +
@@ -88,7 +88,7 @@
     if (step === 1) {
       DIVISIONS.forEach(function (d, i) {
         if (!confsIn(d[0]).length) return;
-        h += btn(d[1], {'data-div': d[0], style: at(80 + i * 110, 33, 100, 30)}, d[0] === division ? 'rbc-ui-pick' : '');
+        h += btn(d[1], {'data-div': d[0], style: at(20 + i * 110, 33, 100, 30)}, d[0] === division ? 'rbc-ui-pick' : '');
       });
       var cs = confsIn(division), pages = Math.max(1, Math.ceil(cs.length / PER_PAGE));
       page = Math.min(page, pages - 1);

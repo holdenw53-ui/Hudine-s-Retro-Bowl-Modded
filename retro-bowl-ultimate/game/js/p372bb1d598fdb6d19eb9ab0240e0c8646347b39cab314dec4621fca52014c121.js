@@ -32,6 +32,10 @@
     if(/^[0-9a-f]{3}$/i.test(c))return "#"+c.split("").map(v=>v+v).join("").toUpperCase();
     return /^[0-9a-f]{1,6}$/i.test(c)?"#"+c.padStart(6,"0").toUpperCase():null;
   };
+  const nativeColor = value => {
+    const color=validColor(value);
+    return color?"#"+color.slice(5,7)+color.slice(3,5)+color.slice(1,3):null;
+  };
   async function load(){
     if(loadPromise)return loadPromise;
     loadPromise=(async()=>{
@@ -73,7 +77,7 @@
     const prefix=key.startsWith("alt")?key:key==="away"?"away":"home";
     const keys=["helmet","mask","logo","shirt","sleeve","pants","stripe","socks1","socks2"];
     const result={};
-    for(const part of keys)result[part]=validColor(row[prefix+"_"+part]);
+    for(const part of keys)result[part]=nativeColor(row[prefix+"_"+part]);
     // Only an alternate with all required pieces is a valid real game uniform.
     if(keys.some(k=>k!=="mask"&&!result[k])) {
       if(prefix!=="home")return kit(id,"HOME");
@@ -106,7 +110,7 @@
     if(!path)return "";
     if(/^https?:\/\//i.test(path)||path.startsWith("/"))return path;
     const normalized=path.replace(/^\.\//,"");
-    return normalized.startsWith("html5game/")?"/"+normalized:
+    return normalized.startsWith("html5game/")?normalized:
       "html5game/"+normalized;
   }
   async function atlas(){
@@ -154,7 +158,7 @@
       parseInt(hex.slice(5,7),16)];
   }
   const drawing=new WeakMap();
-  async function draw(canvas,uid,uniform){
+  async function draw(canvas,uid,uniform,overrides){
     if(!canvas)return false;
     const request=(drawing.get(canvas)||0)+1;
     drawing.set(canvas,request);
@@ -162,6 +166,10 @@
     if(!canvas.isConnected || drawing.get(canvas)!==request)return false;
     const palette=kit(uid,uniform);
     if(!palette)return false;
+    if(overrides)for(const [part,color] of Object.entries(overrides)){
+      const value=validColor(color);
+      if(value)palette[part]=value;
+    }
     let original;
     try{original=await atlas();}
     catch(e){console.warn("[RBC27 H2H kit] native sprite unavailable:",e.message);return false;}

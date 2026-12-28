@@ -7,9 +7,10 @@
     ["COACH MODE", "#rbh-play-dynasty", "HIGH SCHOOL, COLLEGE OR NFL", [164, 52, 147, 112]],
     ["MY CAREER", "#rbh-play-career", "HIGH SCHOOL TO THE PROS", [319, 52, 147, 112]],
     ["EXHIBITION", "#rbh-play-exhibition", "PICK TWO TEAMS AND PLAY", [319, 172, 147, 40]],
-    ["HOW TO PLAY", '#rbh-howto', "", [164, 220, 95, 34]],
-    ["SETTINGS", '[data-act="options"]', "", [267, 220, 96, 34]],
-    ["CREDITS", "#rbh-credits-tile", "", [371, 220, 95, 34]]
+    ["HOW TO PLAY", '#rbh-howto', "", [164, 220, 72, 34]],
+    ["SETTINGS", '[data-act="options"]', "", [242, 220, 72, 34]],
+    ["CREDITS", "#rbh-credits-tile", "", [320, 220, 72, 34]],
+    ["TEAM EDITOR", "", "", [398, 220, 68, 34]]
   ];
   const place = (box) => UI.at(box[0], box[1], box[2], box[3]);
   /* The desktop app already is the app, and so is a home screen icon. */
@@ -80,6 +81,10 @@
       const b = e.target.closest("[data-row]");
       if (!b) return;
       e.stopPropagation();
+      if (Number(b.dataset.row) === 7) {
+        window.RBTeamEditor?.open();
+        return;
+      }
       press(b.dataset.row);
     });
     /* These need the engine. The game's own buttons stay disabled until it is up
@@ -115,7 +120,7 @@
       "#rbm.rbm-app-open>:not(#rbm-app){display:none!important}#rbm-app{position:absolute;inset:0;pointer-events:none}#rbm-app>*{pointer-events:auto}" +
       "#rbm a.rbc-ui-btn{text-decoration:none;color:inherit}" +
       "#rbm p.rbm-t{font-size:" + UI.gp(6) + ";line-height:1.6;color:inherit}#rbm p.rbm-gold{color:" + gold + ";font-size:" + UI.gp(7) + "}" +
-      "#rbm .rbm-big{gap:" + UI.gp(9) + ";font-size:" + UI.gp(13) + "}#rbm .rbm-small{white-space:nowrap;font-size:" + UI.gp(7.5) + "}";
+      "#rbm .rbm-big{gap:" + UI.gp(9) + ";font-size:" + UI.gp(13) + "}#rbm .rbm-small{white-space:nowrap;font-size:" + UI.gp(6.5) + "}";
     document.head.appendChild(css);
     const btns = menu.querySelectorAll("[data-row]");
     let shown;
