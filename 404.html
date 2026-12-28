@@ -2,64 +2,51 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page Not Found | Retro Bowl Ultimate</title>
-<meta name="description" content="That page does not exist. Head back and play Retro Bowl Ultimate free in your browser.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1c3350">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/rbu-favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/icons/rbu-apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<meta name="theme-color" content="#10082c">
+<base href="/">
+<script>if (location.hostname.endsWith(".github.io")) document.querySelector("base").href = "/retro-bowl-modded/";</script>
+<link rel="icon" href="assets/icons/rbu-favicon-32.png">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="brand" href="/">rbmod.tech</a>
-    <nav class="nav-links" aria-label="Community">
-      <a href="https://github.com/jaxsonbunch/retro-bowl-modded" target="_blank" rel="noopener">github</a>
-      <a href="https://discord.gg/yh7SQ77Snf" target="_blank" rel="noopener">discord</a>
-    </nav>
-  </div>
+<header class="nav">
+  <a class="brand" href="./" aria-label="Retro Bowl Ultimate home">
+    <img src="assets/icons/rbu-icon-512.png" alt="" width="42" height="42">
+    <span><strong>RETRO BOWL</strong><small>ULTIMATE</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="./#play">Play</a>
+    <a href="./#modes">Modes</a>
+    <a href="https://github.com/holdenw53-ui/retro-bowl-modded">GitHub</a>
+  </nav>
 </header>
-
-<div class="page">
-  <aside class="rail rail-left" data-group>
-    <div class="slot" data-size="160x600" data-min-width="1240"></div>
-  </aside>
-
-  <main class="main">
-    <div class="message">
-      <h2>404</h2>
-      <p>That page doesn't exist. The game is right where you left it.</p>
-      <a class="pill" href="/">Play Retro Bowl Ultimate</a>
-    </div>
-
-    <div class="slot-row" data-group>
-      <p class="support-note">sorry about the ads, they help support the project</p>
-      <div class="slot" data-size="728x90" data-min-width="768"></div>
-      <div class="slot" data-size="468x60" data-min-width="500" data-max-width="767"></div>
-      <div class="slot" data-size="320x50" data-max-width="499"></div>
-      <div class="slot" data-size="300x250" data-max-width="767"></div>
-      <div class="slot slot-wide" data-native><div id="container-1e2c85dae656c48f7bf70781ab717828"></div></div>
-    </div>
-  </main>
-
-  <aside class="rail rail-right" data-group>
-    <div class="slot" data-size="160x600" data-min-width="1240"></div>
-  </aside>
-</div>
-
+<main class="error-page">
+  <p class="eyebrow"><span></span> Off the field</p>
+  <h1>404</h1>
+  <p>That page doesn't exist. The game is right where you left it.</p>
+  <a class="feature-button" href="./#game">Back to the game →</a>
+  <div class="slot-row" data-group>
+    <p class="support-note">Ads help support the project.</p>
+    <div class="slot" data-size="728x90" data-min-width="768"></div>
+    <div class="slot" data-size="468x60" data-min-width="500" data-max-width="767"></div>
+    <div class="slot" data-size="320x50" data-max-width="499"></div>
+    <div class="slot" data-size="300x250" data-max-width="767"></div>
+    <div class="slot slot-wide" data-native><div id="container-1e2c85dae656c48f7bf70781ab717828"></div></div>
+  </div>
+</main>
 <footer class="site-footer">
-  <p>Retro Bowl and Retro Bowl Ultimate are owned by their respective rights holders. rbmod.tech is an unofficial, independently operated project and is not affiliated with, endorsed by, or sponsored by New Star Games.</p>
+  <p>This unofficial fan project is not affiliated with, endorsed by, or sponsored by New Star Games.</p>
   <div class="footer-links">
-    <a href="https://github.com/jaxsonbunch/retro-bowl-modded">github repo</a>
-    <a href="https://discord.gg/yh7SQ77Snf">discord</a>
+    <a href="https://github.com/holdenw53-ui/retro-bowl-modded">GitHub repository</a>
+    <a href="https://discord.gg/yh7SQ77Snf">Discord</a>
   </div>
 </footer>
 <script type="module">
-  import { startAds } from "/src/site/ads.js";
+  import { startAds } from "./src/site/ads.js";
   startAds();
 </script>
-<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b709982455c34b3d87c7cad8bc6c6081"}'></script></body>
+</body>
 </html>

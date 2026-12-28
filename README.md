@@ -2,7 +2,7 @@
 
 every level of football in one mod. its a fork of the original Retro Bowl Ultimate by TFM, continued by Jaxson Bunch.
 
-**Play it here: https://rbmod.tech**
+**Play it here: https://holdenw53-ui.github.io/retro-bowl-modded/**
 
 Join the Discord: https://discord.gg/yh7SQ77Snf
 
