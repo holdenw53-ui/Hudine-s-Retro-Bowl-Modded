@@ -10,6 +10,12 @@ var REGIONS=[
  {id:4103,confs:[48,49,50,51],aq:[48,49,50,51]},
  {id:4104,confs:[52,53,54,55,56],aq:[52,53,54,55]}
 ];
+var D3_REGIONS=[
+ {id:4201,confs:[57,58,59,60,61,62,63,64],aq:[57,58,59,60,61,62,63,64]},
+ {id:4202,confs:[65,66,67,68,69,70,71,72],aq:[65,66,67,68,69,70,71,72]},
+ {id:4203,confs:[73,74,75,76,77,78,79],aq:[73,74,75,76,77,78,79]},
+ {id:4204,confs:[80,81,82,83,84,85,86],aq:[80,81,82,83,84,85]}
+];
 var TITLES={40:7100,43:7101,46:7102,44:7103};
 function hook(name,handler){
  var old=root[name]; if(typeof old!=="function")return;
@@ -69,12 +75,13 @@ function winner(f){
      as=Number(map(f,"away_score")),hs=Number(map(f,"home_score"));
  return a>=0&&h>=0&&as>=0&&hs>=0&&as!==hs?(as>hs?a:h):-1;
 }
-function rankRows(inst,other){
+function rankRows(inst,other,tier){
  var gm=master(inst,other);
  if(!gm)return [];
- try{root.gml_Script_s_subdivision_update_rankings(inst,other,3);}
- catch(e){console.warn("[D2 playoffs] D2 rankings unavailable",e);}
- var d=gm.gmlsubdiv_data&&deref(inst,other,gm.gmlsubdiv_data[3]);
+ tier=Number(tier)||3;
+ try{root.gml_Script_s_subdivision_update_rankings(inst,other,tier);}
+ catch(e){console.warn("["+(tier===4?"D3":"D2")+" playoffs] rankings unavailable",e);}
+ var d=gm.gmlsubdiv_data&&deref(inst,other,gm.gmlsubdiv_data[tier]);
  return d&&Array.isArray(d.gmlrankings)?d.gmlrankings:[];
 }
 function confWinner(cid,inst,other,fixtures){
@@ -85,17 +92,18 @@ function confWinner(cid,inst,other,fixtures){
   // Older saves can lack the newly added Week 15 title fixture.
  }
  try{
-  var comp=240+cid-40;
+  var comp=cid>=57&&cid<=86?257+cid-57:240+cid-40;
   return uid(root.gml_Script_s_get_competition_winner(inst,other,comp),inst,other);
  }catch(e){return -1;}
 }
-function playedD2(fixtures){
+function playedDivision(fixtures,tier){
  var records=new Map();
+ var min=tier===4?459:(tier===3?299:0),max=tier===4?702:(tier===3?458:0);
  fixtures.forEach(function(f){
   var week=Number(map(f,"week")),a=Number(map(f,"away_team")),
       h=Number(map(f,"home_team")),as=Number(map(f,"away_score")),
       hs=Number(map(f,"home_score"));
-  if(week>14||a<299||a>458||h<299||h>458||
+  if(week>14||a<min||a>max||h<min||h>max||
      as<0||hs<0||as===hs)return;
   if(!records.has(a))records.set(a,{played:0,wins:0});
   if(!records.has(h))records.set(h,{played:0,wins:0});
@@ -104,12 +112,12 @@ function playedD2(fixtures){
  });
  return records;
 }
-function selectRegion(rows,region,inst,other,fixtures){
+function selectRegion(rows,region,inst,other,fixtures,tier){
  var eligible=rows.filter(function(r){return region.confs.indexOf(cnf(r,inst,other))>=0;});
  var byId=new Map(eligible.map(function(r){return [uid(r,inst,other),r];}));
  var selected=[],seen=new Set();
  function add(r){var id=uid(r,inst,other);
-  if(!r||!Number.isInteger(id)||id<299||seen.has(id))return;
+  if(!r||!Number.isInteger(id)||seen.has(id))return;
   selected.push(r);seen.add(id);
  }
  for(var i=0;i<region.aq.length;i++){
@@ -124,7 +132,7 @@ function selectRegion(rows,region,inst,other,fixtures){
  // The NCAA normally requires a .500 DII record for at-large eligibility.
  // If a simulated region has too few eligible schools, fill with the best
  // remaining teams rather than leave its eight-team regional bracket empty.
- var records=playedD2(fixtures);
+ var records=playedDivision(fixtures,tier||3);
  eligible.forEach(function(team){
   if(selected.length===8)return;
   var r=records.get(uid(team,inst,other));
@@ -135,9 +143,9 @@ function selectRegion(rows,region,inst,other,fixtures){
  selected.sort(function(a,b){return order.get(uid(a,inst,other))-order.get(uid(b,inst,other));});
  return selected.length===8?selected:[];
 }
-function regionalWinners(fixtures){
+function regionalWinners(fixtures,regions){
  var results={};
- REGIONS.forEach(function(r){
+ (regions||REGIONS).forEach(function(r){
   var f=fixtureByCid(fixtures,r.id,"1.01");
   var id=winner(f);
   if(id>=0)results[r.id]=id;
@@ -150,47 +158,59 @@ function compete(inst,other,cid){
 }
 function compute(inst,other,cid){
  var gm=master(inst,other);
- if(!gm||Number(gm.gmlweek)<(cid===4100?20:16))return [];
- var rows=rankRows(inst,other);
+ var d3=cid>=4200&&cid<=4204,tier=d3?4:3;
+ var national=d3?4200:4100;
+ if(!gm||Number(gm.gmlweek)<(cid===national?20:16))return [];
+ var rows=rankRows(inst,other,tier);
  if(!rows.length)return [];
  var fixtures=allFixtures(gm);
- if(cid===4100){
-  var winners=regionalWinners(fixtures);
+ if(cid===national){
+  var regions=d3?D3_REGIONS:REGIONS;
+  var winners=regionalWinners(fixtures,regions);
   if(Object.keys(winners).length!==4)return [];
   var byId=new Map(rows.map(function(r){return [uid(r,inst,other),r];}));
-  var four=REGIONS.map(function(r){return byId.get(winners[r.id]);});
+  var four=regions.map(function(r){return byId.get(winners[r.id]);});
   if(four.some(function(r){return !r;}))return [];
   var order=new Map(rows.map(function(r,i){return [uid(r,inst,other),i];}));
   four.sort(function(a,b){return order.get(uid(a,inst,other))-order.get(uid(b,inst,other));});
   return four;
  }
- var region=REGIONS.find(function(r){return r.id===cid;});
- return region?selectRegion(rows,region,inst,other,fixtures):[];
+ var regions=d3?D3_REGIONS:REGIONS;
+ var region=regions.find(function(r){return r.id===cid;});
+ return region?selectRegion(rows,region,inst,other,fixtures,tier):[];
 }
 function getPool(inst,other,cid){
  var gm=master(inst,other),comp=compete(inst,other,cid);
  if(!gm||!comp||comp===-4)return [];
- var count=cid===4100?4:8;
- if(comp.gmlrbcD2SeedYear===gm.gmlyear&&Array.isArray(comp.gmlpool)&&comp.gmlpool.length===count)
+ var d3=cid>=4200&&cid<=4204,national=d3?4200:4100;
+ var count=cid===national?4:8;
+ var seedKey=d3?"gmlrbcD3SeedYear":"gmlrbcD2SeedYear";
+ if(comp[seedKey]===gm.gmlyear&&Array.isArray(comp.gmlpool)&&comp.gmlpool.length===count)
   return comp.gmlpool;
  var result=compute(inst,other,cid);
  if(result.length===count){
   comp.gmlpool=result;
-  comp.gmlrbcD2SeedYear=gm.gmlyear;
-  console.info("[D2 playoffs] Seeded "+cid+": "+result.map(function(r){return uid(r,inst,other);}).join(","));
- } else if(Number(gm.gmlweek)>=(cid===4100?20:16)){
-  console.warn("[D2 playoffs] Pending/incomplete bracket "+cid+": "+result.length+"/"+count);
+  comp[seedKey]=gm.gmlyear;
+  console.info("["+(d3?"D3":"D2")+" playoffs] Seeded "+cid+": "+result.map(function(r){return uid(r,inst,other);}).join(","));
+ } else if(Number(gm.gmlweek)>=(cid===national?20:16)){
+  console.warn("["+(d3?"D3":"D2")+" playoffs] Pending/incomplete bracket "+cid+": "+result.length+"/"+count);
  }
  return result;
 }
 function competitionId(cfg){
  var s=String(cfg||"");
- if(!/^tier:3;\s*num:(?:8|4);/.test(s))return -1;
+ if(!/^tier:[34];\s*num:(?:8|4);/.test(s))return -1;
  if(s.indexOf("tm:c_win:4101,4102,4103,4104")>=0)return 4100;
+ if(s.indexOf("tm:c_win:4201,4202,4203,4204")>=0)return 4200;
  for(var i=0;i<REGIONS.length;i++){
   var region=REGIONS[i];
   var compIds=region.aq.map(function(cid){return cid+200;}).join(",");
   if(s.indexOf("tm:win:"+compIds)>=0)return region.id;
+ }
+ for(var j=0;j<D3_REGIONS.length;j++){
+  var d3=D3_REGIONS[j];
+  var d3CompIds=d3.aq.map(function(cid){return cid+200;}).join(",");
+  if(s.indexOf("tm:win:"+d3CompIds)>=0)return d3.id;
  }
  return -1;
 }
@@ -203,7 +223,9 @@ hook("gml_Script_s_get_competition_pool",function(old){
 hook("gml_Script_s_get_pool_position",function(old){
  return function(inst,other,seed,fixture){
   var cid=Number(map(fixture,"cid"));
-  if(cid!==4100&&(cid<4101||cid>4104))return old.apply(this,arguments);
+  var d2=cid===4100||(cid>=4101&&cid<=4104);
+  var d3=cid===4200||(cid>=4201&&cid<=4204);
+  if(!d2&&!d3)return old.apply(this,arguments);
   var items=getPool(inst,other,cid),n=Number(seed);
   return n>=1&&n<=items.length?uid(items[n-1],inst,other):-1;
  };
@@ -213,7 +235,9 @@ hook("gml_Script_s_get_pool_position",function(old){
 hook("gml_Script_s_get_team_from_tag",function(old){
  return function(inst,other,source,schedule,pass,fixture){
   var cid=Number(map(fixture,"cid"));
-  if((cid!==4100&&(cid<4101||cid>4104))||
+  var d2=cid===4100||(cid>=4101&&cid<=4104);
+  var d3=cid===4200||(cid>=4201&&cid<=4204);
+  if((!d2&&!d3)||
     typeof source!=="string"||source.slice(0,9)!=="tm:m_win:")
    return old.apply(this,arguments);
   if(pass!==undefined&&Number(pass)>1)return -4;
@@ -225,12 +249,14 @@ hook("gml_Script_s_get_team_from_tag",function(old){
 });
 root.RBC27D2PlayoffDiagnostics={
  compute:compute,selectRegion:selectRegion,regionalWinners:regionalWinners,
- regions:REGIONS,titles:TITLES,scan:function(){
+ regions:REGIONS,d3Regions:D3_REGIONS,titles:TITLES,scan:function(){
   var gm=master(null,null),list=allFixtures(gm);
   return {year:gm&&gm.gmlyear,week:gm&&gm.gmlweek,
    championships:list.filter(function(f){return [7100,7101,7102,7103].includes(Number(map(f,"cid")));}).length,
    regional:list.filter(function(f){return Number(map(f,"cid"))>=4101&&Number(map(f,"cid"))<=4104;}).length,
-   national:list.filter(function(f){return Number(map(f,"cid"))===4100;}).length};
+   national:list.filter(function(f){return Number(map(f,"cid"))===4100;}).length,
+   d3Regional:list.filter(function(f){return Number(map(f,"cid"))>=4201&&Number(map(f,"cid"))<=4204;}).length,
+   d3National:list.filter(function(f){return Number(map(f,"cid"))===4200;}).length};
  }
 };
 })(typeof window!=="undefined"?window:null);

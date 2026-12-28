@@ -199,7 +199,7 @@
   // Varsity 1.5, All-American 2.3, Heisman 2.8. Unshifted, a top-10
   // Freshman team's cupcakes played harder (2.3) than an even game (1.8).
   function division(cont, t) {
-    try { var v = Number(root.gml_Script_s_get_subdivision(cont, cont, t)); return v >= 1 && v <= 3 ? v : 0; } catch (_) { return 0; }
+    try { var v = Number(root.gml_Script_s_get_subdivision(cont, cont, t)); return v >= 1 && v <= 4 ? v : 0; } catch (_) { return 0; }
   }
   function floorFor(cont) {
     if (!knob('realismRankedFloor')) return 0;
@@ -239,6 +239,7 @@
   var lastLog = '';
   root.RBC27Realism = {
     active: active,
+    division: division,
     gap: function (cont) { return totalGap(cont); },
     unitGap: function (cont) { return gap(cont); },
     prestigeGap: prestigeGap,

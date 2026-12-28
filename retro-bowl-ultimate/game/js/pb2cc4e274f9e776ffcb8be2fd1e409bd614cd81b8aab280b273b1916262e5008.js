@@ -9,7 +9,7 @@
  *   - a conference without one: the top of its standings (conference win
  *     percentage, then overall, then poll points), the same team the
  *     CONFERENCE tab lists first;
- *   - national: the winner of each division's final (FBS, FCS, D2).
+ *   - national: the winner of each division's final (FBS, FCS, D2, D3).
  * It checks after every week from the end of the regular season on, so the
  * entry is in before the year rolls over. Old saves start with your own
  * conference titles back-filled from the yearbook.
@@ -47,7 +47,7 @@
   // confs:    [{uid, title}]  title = true when the conference has a title game
   // Returns {confUid: {w: champUid, opp, ws, os} | null (not decided yet)}.
   var TITLE_GAME = function (cid) { return cid >= 6000 && cid < 8000; };
-  var FINALS = {1000: 1, 2000: 1, 3000: 1, 4000: 2, 4100: 3};
+  var FINALS = {1000: 1, 2000: 1, 3000: 1, 4000: 2, 4100: 3, 4200: 4};
   function nationalTier(f) {
     if (f.schoolTier) return f.schoolTier;
     var tier = FINALS[Number(f.cid)];
@@ -56,7 +56,7 @@
     return tier === 1 || String(f.mid) === '1.01' || f.cat === 'f' ? tier : undefined;
   }
   function historyTier(subdivision, result) {
-    return String(result).toLowerCase() === 'win' ? {FBS: 1, FCS: 2, D2: 3}[String(subdivision).toUpperCase()] : undefined;
+    return String(result).toLowerCase() === 'win' ? {FBS: 1, FCS: 2, D2: 3, D3: 4}[String(subdivision).toUpperCase()] : undefined;
   }
   function pct(w, l) { return w + l > 0 ? w / (w + l) : 0; }
   function standingsTop(list) {
@@ -268,7 +268,7 @@
   function loadLogos() {
     if (logos) return Promise.resolve(logos);
     var map = {};
-    return Promise.all(['html5game/v2/lookup.csv', 'html5game/v2/d2/lookup.csv'].map(function (src) {
+    return Promise.all(['html5game/v2/lookup.csv', 'html5game/v2/d2/lookup.csv', 'html5game/v2/d3/lookup.csv'].map(function (src) {
       return fetch(src, {credentials: 'same-origin'}).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
         var lines = t.replace(/\r/g, '').split('\n'), head = (lines.shift() || '').split('\t').map(function (s) { return s.toLowerCase(); });
         var iu = head.indexOf('uid'), il = head.indexOf('logo');
@@ -289,7 +289,7 @@
     '#rbc-champs .pc-list::-webkit-scrollbar{display:none}' +
     '#rbc-champs .pc-logo{width:' + gp(16) + ';height:' + gp(12) + ';object-fit:contain;image-rendering:pixelated;margin-right:' + gp(4) + '}';
   var page = null, view = 'conf', confIdx = 0, tierIdx = 0, state = null;
-  var TIERS = [[-1, 'FBS'], [-2, 'FCS'], [-3, 'D2']];
+  var TIERS = [[-1, 'FBS'], [-2, 'FCS'], [-3, 'D2'], [-4, 'D3']];
 
   function screenColour() {
     var c = Number(root.global && root.global.gmlc_background);

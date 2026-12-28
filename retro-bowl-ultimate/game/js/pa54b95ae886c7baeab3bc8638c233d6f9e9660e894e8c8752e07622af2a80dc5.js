@@ -43,6 +43,12 @@ function extendData(data,inst){
       data.gmlsubdivisions[3]=native||{gmlname:"D2"};
     }
     data.gmlsubdivisions[3].gmlname="D2";
+    if(!data.gmlsubdivisions[4]){
+      var d3native=makeNative(inst,
+        "gml_Script____struct___139_s_custom_data_template_gml_GlobalScript_s_college_custom_data",["D3"]);
+      data.gmlsubdivisions[4]=d3native||{gmlname:"D3"};
+    }
+    data.gmlsubdivisions[4].gmlname="D3";
   }
   return data;
 }
@@ -61,20 +67,24 @@ if(typeof root.gml_Script_s_custom_data_template==="function"){
 if(typeof root.gml_Script_s_get_subdiv_name==="function"){
   var origName=root.gml_Script_s_get_subdiv_name;
   replace("gml_Script_s_get_subdiv_name",function(inst,other,tier){
-    return Number(tier)===3?"D2":origName.apply(this,arguments);
+    if(Number(tier)===3)return "D2";
+    if(Number(tier)===4)return "D3";
+    return origName.apply(this,arguments);
   });
 }
 if(typeof root.gml_Script_s_get_custom_data_subdivision==="function"){
   var originalCustomSubdivision=root.gml_Script_s_get_custom_data_subdivision;
   replace("gml_Script_s_get_custom_data_subdivision",function(inst,other,tier){
-    if(Number(tier)!==3)return originalCustomSubdivision.apply(this,arguments);
+    if(Number(tier)!==3&&Number(tier)!==4)return originalCustomSubdivision.apply(this,arguments);
+    var wanted=Number(tier);
+    var label=wanted===4?"D3":"D2";
     var master=null;
     try{master=root.yyInst(inst,other,root.YYASSET_REF(0x00000062));}catch(_){}
     if(master&&master.gmlcustom_data){
       extendData(master.gmlcustom_data,inst);
-      return master.gmlcustom_data.gmlsubdivisions[3];
+      return master.gmlcustom_data.gmlsubdivisions[wanted];
     }
-    return {gmlname:"D2"};
+    return {gmlname:label};
   });
 }
 function ensureRankings(inst,other){
@@ -84,10 +94,14 @@ function ensureRankings(inst,other){
       master=root.yyInst(inst,other,root.global.gmlg_m);}catch(_){}
     if(!master&&typeof root.YYASSET_REF==="function")
       master=root.yyInst(inst,other,root.YYASSET_REF(0x00000062));
-    if(master&&Array.isArray(master.gmlsubdiv_data)&&!master.gmlsubdiv_data[3]){
-      master.gmlsubdiv_data[3]=makeNative(master,
-        "gml_Script____struct___178_s_reset_competitions_and_subdivisions_pools_and_rankings_gml_GlobalScript_s_college_competitions",[])||
-        {gmlrankings:[],gmlrankings_week:0,gmlrankings_week_done:0};
+    if(master&&Array.isArray(master.gmlsubdiv_data)){
+      [3,4].forEach(function(tier){
+        if(!master.gmlsubdiv_data[tier]){
+          master.gmlsubdiv_data[tier]=makeNative(master,
+            "gml_Script____struct___178_s_reset_competitions_and_subdivisions_pools_and_rankings_gml_GlobalScript_s_college_competitions",[])||
+            {gmlrankings:[],gmlrankings_week:0,gmlrankings_week_done:0};
+        }
+      });
     }
     return master;
   }catch(e){console.warn("[D2] Ranking initialization deferred",e);return null;}
@@ -107,9 +121,12 @@ if(typeof root.gml_Script_s_competitions_status_update==="function"){
     if(master&&master.rbHS){
       for(var tier=3;tier<=master.rbHS.classes.length;tier++)
         root.gml_Script_s_subdivision_update_rankings(inst,other,tier);
-    }else if(master&&master.gmlco_mode&&master.gmlteamlist&&master.gmlsubdiv_data[3]){
-      try{root.gml_Script_s_subdivision_update_rankings(inst,other,3);}
-      catch(e){console.warn("[D2] Rankings update deferred",e);}
+    }else if(master&&master.gmlco_mode&&master.gmlteamlist){
+      [3,4].forEach(function(tier){
+        if(!master.gmlsubdiv_data[tier])return;
+        try{root.gml_Script_s_subdivision_update_rankings(inst,other,tier);}
+        catch(e){console.warn("["+(tier===4?"D3":"D2")+"] Rankings update deferred",e);}
+      });
     }
     return origStatus.apply(this,arguments);
   });
@@ -117,14 +134,14 @@ if(typeof root.gml_Script_s_competitions_status_update==="function"){
 if(typeof root.gml_Script_s_subdivision_update_rankings==="function"){
   var originalD2Rank=root.gml_Script_s_subdivision_update_rankings;
   replace("gml_Script_s_subdivision_update_rankings",function(inst,other,tier){
-    if(Number(tier)===3)ensureRankings(inst,other);
+    if(Number(tier)===3||Number(tier)===4)ensureRankings(inst,other);
     return originalD2Rank.apply(this,arguments);
   });
 }
 if(typeof root.gml_Script_s_co_subdivision_init==="function"){
   var originalD2Panel=root.gml_Script_s_co_subdivision_init;
   replace("gml_Script_s_co_subdivision_init",function(inst,other){
-    if(Number(inst&&inst.gml_tier)===3)ensureRankings(inst,other);
+    if(Number(inst&&inst.gml_tier)===3||Number(inst&&inst.gml_tier)===4)ensureRankings(inst,other);
     return originalD2Panel.apply(this,arguments);
   });
 }
@@ -146,7 +163,8 @@ if(typeof root.gml_Script_s_competition_pool_team==="function"){
     var count=Number(root.ds_list_size(fixtures))||0;
     for(var k=0;k<wanted.length;k++){
       var cid=wanted[k],champion=-1;
-      if(!Number.isInteger(cid)||cid<4101||cid>4104)continue;
+      var d2=cid>=4101&&cid<=4104,d3=cid>=4201&&cid<=4204;
+      if(!Number.isInteger(cid)||(!d2&&!d3))continue;
       for(var i=0;i<count;i++){
         var fix=root.ds_list_find_value(fixtures,i);
         if(!fix||Number(root.ds_map_find_value(fix,"cid"))!==cid||
@@ -174,7 +192,10 @@ root.RBC27D2CompatibilityStats=function(){
     var master=root.yyInst(null,null,root.global.gmlg_m);
     return {rankings:!!(master.gmlsubdiv_data&&master.gmlsubdiv_data[3]),
       customData:!!(master.gmlcustom_data&&master.gmlcustom_data.gmlsubdivisions&&
-        master.gmlcustom_data.gmlsubdivisions[3])};
+        master.gmlcustom_data.gmlsubdivisions[3]),
+      d3Rankings:!!(master.gmlsubdiv_data&&master.gmlsubdiv_data[4]),
+      d3CustomData:!!(master.gmlcustom_data&&master.gmlcustom_data.gmlsubdivisions&&
+        master.gmlcustom_data.gmlsubdivisions[4])};
   }catch(e){return {error:String(e)};}
 };
 })(typeof window!=="undefined"?window:null);

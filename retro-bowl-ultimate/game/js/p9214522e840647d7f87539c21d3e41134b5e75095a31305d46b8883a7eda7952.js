@@ -13,7 +13,7 @@
  *       Each listed player: {n, uid, school, pos, line, pts}.
  *
  * Coach of the Year (debug toggle 'coachOfYear', on by default): one per
- * division (FBS, FCS, D2), picked with the Heisman and kept with it
+ * division (FBS, FCS, D2, D3), picked with the Heisman and kept with it
  * (winners[year].coach = {1: top 3, 2: top 3, 3: top 3}). A coach is judged
  * on wins above what his roster should win (the carousel's curve, from
  * RBC27Coaches.expectAll), his final poll place and the rise from last
@@ -125,7 +125,7 @@
   }
 
   // ---- Coach of the Year (plain) -----------------------------------------
-  // One award per division (1 FBS, 2 FCS, 3 D2). A coach is judged on wins
+  // One award per division (1 FBS, 2 FCS, 3 D2, 4 D3). A coach is judged on wins
   // above what his roster should win, by the carousel's own curve
   // (dynasty-coaches.js), plus his final poll place and how far the record
   // rose from last season. Winning record and COACH.games games needed.
@@ -134,11 +134,11 @@
   //          prev: {uid: {w, g}} last season's record (optional),
   //          minGames: games needed (default COACH.games; the race before
   //          the vote passes 2 so it shows after week 3)}
-  // -> {1: [top COACH.top], 2: [...], 3: [...]}, each {uid, school, tier, w, l, above, rank, line, pts}
+  // -> {1: [...], 2: [...], 3: [...], 4: [...]}, each {uid, school, tier, w, l, above, rank, line, pts}
   var COACH = {games: 8, top: 3, rank4: 1.5, rank10: 1, rank25: .5, turnaround: .25};
   function coachOfYear(input) {
     var T = input.teams || {}, R = input.records || {}, E = input.exp || {}, ranks = input.ranks || {}, P = input.prev || {};
-    var out = {1: [], 2: [], 3: []}, need = Number.isFinite(input.minGames) ? input.minGames : COACH.games;
+    var out = {1: [], 2: [], 3: [], 4: []}, need = Number.isFinite(input.minGames) ? input.minGames : COACH.games;
     Object.keys(T).forEach(function (u) {
       var t = T[u], r = R[u], e = E[u];
       if (!t || !out[t.tier] || !r || !Number.isFinite(e)) return;
@@ -228,14 +228,14 @@
     var C = root.RBC27Coaches, exp = C && typeof C.expectAll === 'function' ? C.expectAll(m) : {};
     for (var i = 0; i < root.ds_list_size(m.gmlteamlist); i++) {
       var t = root.ds_list_find_value(m.gmlteamlist, i), d = exists(t) ? tier(m, t) : 0;
-      if (d < 1 || d > 3) continue;
+      if (d < 1 || d > 4) continue;
       var uid = num(get(t, 'uid'), -1);
       teams[uid] = {n: String(get(t, 'name') || '?'), tier: d};
       records[uid] = {w: num(get(t, 'wins'), 0), l: num(get(t, 'losses'), 0), t: num(get(t, 'ties'), 0)};
       if (num(get(t, 'rb_recruit_prev_year'), 0) === year - 1) prev[uid] = {w: num(get(t, 'rb_recruit_prev_wins'), 0), g: num(get(t, 'rb_recruit_prev_games'), 0)};
     }
     var R = root.RBC27Rankings;
-    if (R && typeof R.order === 'function') [1, 2, 3].forEach(function (d) {
+    if (R && typeof R.order === 'function') [1, 2, 3, 4].forEach(function (d) {
       try { R.order(m, d).forEach(function (t, i) { ranks[num(get(t, 'uid'), -1)] = i + 1; }); } catch (_) {}
     });
     return {teams: teams, records: records, exp: exp, ranks: ranks, prev: prev};
