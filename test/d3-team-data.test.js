@@ -105,6 +105,12 @@ test('D3 playoffs copy the D2 32-team bracket structure', () => {
   for (const scheme of ['d3_sr1', 'd3_sr2', 'd3_sr3', 'd3_sr4', 'd3_final']) {
     assert.ok(rounds.some((row) => row[0] === scheme), `missing round scheme ${scheme}`);
   }
+  for (const suffix of ['sr1', 'sr2', 'sr3', 'sr4', 'final']) {
+    const fixtures = (division) => rounds
+      .filter((row) => row[0] === `${division}_${suffix}`)
+      .map((row) => row.slice(1));
+    assert.deepEqual(fixtures('d3'), fixtures('d2'), `${suffix} must match the D2 fixtures`);
+  }
   for (const uid of [4201, 4202, 4203, 4204]) {
     const regional = competitions.find((row) => row[0] === String(uid));
     assert.match(regional[16], /tier:4; num:8;/);

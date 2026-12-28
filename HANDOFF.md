@@ -73,6 +73,9 @@ changes were checked against conference standings and Dean's football schedule:
   recruiting are not verified.
 - Added a native uniform-save regression test for team, combination, and save
   slot isolation as groundwork for an editor. This does not implement an editor.
+- Added an independent, versioned team-customization store with UID isolation,
+  four uniform combinations and reset support. The store is not loaded by the
+  game and is not yet connected to an editor, previews, or gameplay.
 
 ## Validation completed
 
@@ -110,6 +113,9 @@ signing, D3 games, and D3 save/reload remain unverified.
   player data, not fields in the current team uniform table. Do not ship a
   preview-only editor as gameplay support.
 - Verify and reconcile the current 244-school roster and conference memberships.
+- D3 Career Mode is deferred at the user's request. The earlier experimental
+  career changes remain on this branch and need to be isolated or validated
+  before any D3-only release; they are not a completed Career Mode feature.
 - Verify USA South's existing logos, colors and football-uniform references.
   Other D3 conferences may retain replaceable black-and-white placeholders.
   Verify that placeholders and uniform choices actually render in gameplay.
@@ -127,7 +133,10 @@ signing, D3 games, and D3 save/reload remain unverified.
 4200-4204 using the D2 bracket format. The existing seeding hook handles D3
 regions and national pool selection. This is a 32-team approximation, not the
 real NCAA D3 format. Regional progression and a full played postseason still
-need browser/save validation.
+need browser/save validation. Automated tests compare each D3 fixture with
+its D2 counterpart and exercise region seeding, national seeding, and winner
+lookup with simulated fixtures. Independents are eligible at large rather than
+receiving an automatic berth, matching the D2 independent treatment.
 
 ## Local testing
 
