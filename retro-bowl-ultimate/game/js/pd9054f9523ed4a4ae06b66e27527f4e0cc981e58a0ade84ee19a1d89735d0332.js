@@ -16,7 +16,7 @@
   if (!root || root.__rbc27NativeTeamButtons) return;
   root.__rbc27NativeTeamButtons = true;
 
-  var LOOKUP = "html5game/v2/lookup.csv";
+  var LOOKUPS = ["html5game/v2/lookup.csv", "html5game/v2/d2/lookup.csv", "html5game/v2/d3/lookup.csv"];
   var LOGOS = "html5game/logos/";
   var teams = new Map(), images = new Map();
   var nav = root.navigator || {}, ua = nav.userAgent || "";
@@ -214,10 +214,15 @@
       root.setTimeout(pump, 4000);
     })();
   }
-  fetch(LOOKUP).then(function (response) {
-    if (!response.ok) throw new Error(LOOKUP + " HTTP " + response.status);
-    return response.text();
-  }).then(function (data) { parseLookup(data); preloadAllLogos(); }).catch(function (error) {
+  Promise.all(LOOKUPS.map(function (source) {
+    return fetch(source).then(function (response) {
+      if (!response.ok) throw new Error(source + " HTTP " + response.status);
+      return response.text();
+    });
+  })).then(function (files) {
+    files.forEach(parseLookup);
+    preloadAllLogos();
+  }).catch(function (error) {
     resolveLogoPreload();
     warn("lookup.csv unavailable: native buttons remain unchanged", error);
   });
@@ -353,7 +358,7 @@
     // logos/, logos/d2/ or the validated conference folder.
     var url=info.pro ? root.RBC27FranchiseMatch?.logoUrl(info.uid) : info.school ? root.RBC27HighSchoolFields?.menuLogoUrl(info.school) : null;
     if((info.school || info.pro) && !url)return null;
-    if (!info.school && !info.pro && (!info.logo || !/^(?:(?:d2|conferences)\/)?[A-Za-z0-9._ &\x27()-]+\.(?:png|webp)$/i.test(info.logo) || info.logo.includes(".."))) return null;
+    if (!info.school && !info.pro && (!info.logo || !/^(?:(?:d2|d3|conferences)\/)?[A-Za-z0-9._ &\x27()-]+\.(?:png|webp)$/i.test(info.logo) || info.logo.includes(".."))) return null;
     var cacheKey=info.pro ? "pro:"+info.uid : info.school ? "hs:"+JSON.stringify([info.school.source,info.school.name,info.school.primary,info.school.secondary]) : info.logo;
     var rec = images.get(cacheKey);
     if (!rec) {

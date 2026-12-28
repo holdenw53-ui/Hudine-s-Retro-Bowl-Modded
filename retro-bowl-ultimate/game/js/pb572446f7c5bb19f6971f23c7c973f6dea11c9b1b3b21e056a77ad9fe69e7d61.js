@@ -214,7 +214,22 @@
       if (Math.random() < (gap > 1 ? 0 : gap > 0 ? 0.2 : gap > -1.5 ? 0.5 : 0.1)) out.push({uid: uid, s: stars[key]});
     });
     out.sort(function (a, b) { return b.s - a.s; });
-    return out.slice(0, 8).map(function (r) { return r.uid; });
+    var selected = out.slice(0, 8);
+    var d3 = out.find(function (r) { return r.uid >= 459 && r.uid <= 702; });
+    if (!d3) {
+      var d3Candidates = Object.keys(stars).map(function (key) {
+        return {uid: Number(key), s: stars[key]};
+      }).filter(function (r) {
+        return r.uid >= 459 && r.uid <= 702 && r.uid !== Number(m.gmlmyteam_id);
+      });
+      if (d3Candidates.length) d3 = d3Candidates[Math.floor(Math.random() * d3Candidates.length)];
+    }
+    if (d3 && !selected.some(function (r) { return r.uid >= 459 && r.uid <= 702; })) {
+      if (selected.length < 8) selected.push(d3);
+      else selected[selected.length - 1] = d3;
+      selected.sort(function (a, b) { return b.s - a.s; });
+    }
+    return selected.map(function (r) { return r.uid; });
   }
   // Your player map leaves the old roster and joins the new school's, which
   // the dynasty roster code builds the same way it does for a coach's new job.

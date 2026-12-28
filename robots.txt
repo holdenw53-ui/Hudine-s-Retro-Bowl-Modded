@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rbmod.tech/sitemap.xml
+Sitemap: https://holdenw53-ui.github.io/retro-bowl-modded/sitemap.xml

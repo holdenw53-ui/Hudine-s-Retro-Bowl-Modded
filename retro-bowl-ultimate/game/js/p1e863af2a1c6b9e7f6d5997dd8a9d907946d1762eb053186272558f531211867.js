@@ -1,5 +1,5 @@
-/* RBC27 D2 scheduling: 160 Division II schools, 11 games, 10 FCS showcases.
-   The existing FBS/FCS procedural scheduler remains authoritative for D1. */
+/* RBC27 D2/D3 scheduling. The existing FBS/FCS procedural scheduler remains
+   authoritative for D1; D3 gets its own ten-game, intra-division slate. */
 (function(root){
 "use strict";
 if(!root || !root.RBC27Schedule || root.RBC27Schedule.__d2Extension)return;
@@ -275,11 +275,14 @@ api.generate=function(input,season,seed,options){
  if(!Array.isArray(input)||!input.some(function(t){return +t.tier===3&&t.active!==false&&+t.active!==0;}))
    return oldGenerate.apply(this,arguments);
  var active=input.filter(function(t){return t.active!==false&&+t.active!==0&&+t.tier>0;});
- var d1=active.filter(function(t){return +t.tier!==3;}),d2=active.filter(function(t){return +t.tier===3;});
+ var d1=active.filter(function(t){return +t.tier!==3&&+t.tier!==4;});
+ var d2=active.filter(function(t){return +t.tier===3;}),d3=active.filter(function(t){return +t.tier===4;});
  var series=showcases(active,season,seed),reduced={};
  series.games.forEach(function(g){reduced[g.home]=1;reduced[g.away]=1;});
  var d1Result=oldGenerate(d1,season,seed,Object.assign({},options||{},
    {reducedTargets:reduced,reservedWeeks:series.reservedWeeks}));
+ var d3Result=d3.length?oldGenerate(d3,season,seed,options||{}):
+   {games:[],warnings:[],report:{errors:[],lowHome:[]}};
  var localD2=null,lastD2Error=null;
  // A new D2 OOC matching is sufficient if a fixed-week edge-coloring
  // attempt produces an impossible distribution. Never use the empty legacy slate.
@@ -288,7 +291,7 @@ api.generate=function(input,season,seed,options){
    catch(e){lastD2Error=e;}
  }
  if(!localD2)throw lastD2Error;
- var fixtures=d1Result.games.concat(localD2,series.games).sort(function(a,b){return a.week-b.week||a.home-b.home;});
+ var fixtures=d1Result.games.concat(localD2,series.games,d3Result.games).sort(function(a,b){return a.week-b.week||a.home-b.home;});
  var byeStreakTeams=repairByeStreaks(fixtures,active);
  var seen=new Set(),matchups=new Set(),counts=new Map(),errors=[];
  active.forEach(function(t){counts.set(t.id,0);});
@@ -299,15 +302,20 @@ api.generate=function(input,season,seed,options){
       [1,3].includes(Number(active.find(function(t){return t.id===g.away;}).tier))&&
       Number(active.find(function(t){return t.id===g.home;}).tier)!==
       Number(active.find(function(t){return t.id===g.away;}).tier))errors.push("FBS-D2 "+key);
+   var homeTeam=active.find(function(t){return t.id===g.home;}),awayTeam=active.find(function(t){return t.id===g.away;});
+   if(homeTeam&&awayTeam&&(Number(homeTeam.tier)===4||Number(awayTeam.tier)===4)&&
+      Number(homeTeam.tier)!==Number(awayTeam.tier))errors.push("D3 cross-division "+key);
    [g.home,g.away].forEach(function(id){var stamp=id+":"+g.week;
      if(seen.has(stamp))errors.push("double-booked "+stamp);seen.add(stamp);
      counts.set(id,(counts.get(id)||0)+1);});
  });
  d2.forEach(function(t){if(counts.get(t.id)!==(t.id===localD2.tenGames?10:11))errors.push("D2 "+t.name+" has "+counts.get(t.id)+" games");});
+ d3.forEach(function(t){if(counts.get(t.id)!==10)errors.push("D3 "+t.name+" has "+counts.get(t.id)+" games");});
  if(d1Result.report.errors.length)errors=errors.concat(d1Result.report.errors);
+ if(d3Result.report.errors.length)errors=errors.concat(d3Result.report.errors);
  if(errors.length)throw Error("D2 validation: "+errors.slice(0,16).join("; "));
  return {games:fixtures,year:d1Result.year,season:season,seed:seed,byeStreakTeams:byeStreakTeams,d2SchedulingAttempts:retry,
-   warnings:d1Result.warnings.filter(function(w){return !/regional FCS-D2/.test(w);}),
+   warnings:d1Result.warnings.filter(function(w){return !/regional FCS-D2/.test(w);}).concat(d3Result.warnings),
    report:{errors:[],shortTeams:[],lowHome:d1Result.report.lowHome,games:fixtures.length,count:active.length},
    teamCount:active.length,d2Showcases:series.games.length,d2Games:localD2.length};
 };

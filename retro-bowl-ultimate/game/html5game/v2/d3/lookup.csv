@@ -1,0 +1,245 @@
+uid	name	file	song	logo	color	teamtext	style	color2	endzone
+459	Buena Vista	d3/buena-vista.png		d3/placeholder.png	000000	BV		FFFFFF
+460	Central (Iowa)	d3/central-iowa.png		d3/placeholder.png	000000	CI		FFFFFF
+461	Coe	d3/coe.png		d3/placeholder.png	000000	C		FFFFFF
+462	Dubuque	d3/dubuque.png		d3/placeholder.png	000000	D		FFFFFF
+463	Loras	d3/loras.png		d3/placeholder.png	000000	L		FFFFFF
+464	Luther	d3/luther.png		d3/placeholder.png	000000	L		FFFFFF
+465	Nebraska Wesleyan	d3/nebraska-wesleyan.png		d3/placeholder.png	000000	NW		FFFFFF
+466	Simpson	d3/simpson.png		d3/placeholder.png	000000	S		FFFFFF
+467	Wartburg	d3/wartburg.png		d3/placeholder.png	000000	W		FFFFFF
+468	East Texas Baptist	d3/east-texas-baptist.png		d3/placeholder.png	000000	ETB		FFFFFF
+469	Hardin-Simmons	d3/hardin-simmons.png		d3/placeholder.png	000000	HS		FFFFFF
+470	Howard Payne	d3/howard-payne.png		d3/placeholder.png	000000	HP		FFFFFF
+471	Mary Hardin-Baylor	d3/mary-hardin-baylor.png		d3/placeholder.png	000000	MHB		FFFFFF
+472	McMurry	d3/mcmurry.png		d3/placeholder.png	000000	M		FFFFFF
+473	Schreiner	d3/schreiner.png		d3/placeholder.png	000000	S		FFFFFF
+474	Carnegie Mellon	d3/carnegie-mellon.png		d3/placeholder.png	000000	CM		FFFFFF
+475	Dickinson	d3/dickinson.png		d3/placeholder.png	000000	D		FFFFFF
+476	Franklin & Marshall	d3/franklin-marshall.png		d3/placeholder.png	000000	FM		FFFFFF
+477	Gettysburg	d3/gettysburg.png		d3/placeholder.png	000000	G		FFFFFF
+478	Johns Hopkins	d3/johns-hopkins.png		d3/placeholder.png	000000	JH		FFFFFF
+479	McDaniel	d3/mcdaniel.png		d3/placeholder.png	000000	M		FFFFFF
+480	Muhlenberg	d3/muhlenberg.png		d3/placeholder.png	000000	M		FFFFFF
+481	Ursinus	d3/ursinus.png		d3/placeholder.png	000000	U		FFFFFF
+482	Augustana (Illinois)	d3/augustana-illinois.png		d3/placeholder.png	000000	AI		FFFFFF
+483	Carroll (Wisconsin)	d3/carroll-wisconsin.png		d3/placeholder.png	000000	CW		FFFFFF
+484	Carthage	d3/carthage.png		d3/placeholder.png	000000	C		FFFFFF
+485	Elmhurst	d3/elmhurst.png		d3/placeholder.png	000000	E		FFFFFF
+486	Illinois Wesleyan	d3/illinois-wesleyan.png		d3/placeholder.png	000000	IW		FFFFFF
+487	Millikin	d3/millikin.png		d3/placeholder.png	000000	M		FFFFFF
+488	North Central (Illinois)	d3/north-central-illinois.png		d3/placeholder.png	000000	NCI		FFFFFF
+489	North Park	d3/north-park.png		d3/placeholder.png	000000	NP		FFFFFF
+490	Wheaton (Illinois)	d3/wheaton-illinois.png		d3/placeholder.png	000000	WI		FFFFFF
+491	Curry	d3/curry.png		d3/placeholder.png	000000	C		FFFFFF
+492	Endicott	d3/endicott.png		d3/placeholder.png	000000	E		FFFFFF
+493	Husson	d3/husson.png		d3/placeholder.png	000000	H		FFFFFF
+494	Maine Maritime	d3/maine-maritime.png		d3/placeholder.png	000000	MM		FFFFFF
+495	New England College	d3/new-england-college.png		d3/placeholder.png	000000	NE		FFFFFF
+496	Nichols	d3/nichols.png		d3/placeholder.png	000000	N		FFFFFF
+497	Western New England	d3/western-new-england.png		d3/placeholder.png	000000	WNE		FFFFFF
+498	Alfred	d3/alfred.png		d3/placeholder.png	000000	A		FFFFFF
+499	Alfred State	d3/alfred-state.png		d3/placeholder.png	000000	A		FFFFFF
+500	Brockport	d3/brockport.png		d3/placeholder.png	000000	B		FFFFFF
+501	Cortland	d3/cortland.png		d3/placeholder.png	000000	C		FFFFFF
+502	Hartwick	d3/hartwick.png		d3/placeholder.png	000000	H		FFFFFF
+503	Morrisville	d3/morrisville.png		d3/placeholder.png	000000	M		FFFFFF
+504	St. John Fisher	d3/st-john-fisher.png		d3/placeholder.png	000000	SJF		FFFFFF
+505	Utica	d3/utica.png		d3/placeholder.png	000000	U		FFFFFF
+506	Anderson	d3/anderson.png		d3/placeholder.png	000000	A		FFFFFF
+507	Bluffton	d3/bluffton.png		d3/placeholder.png	000000	B		FFFFFF
+508	Franklin	d3/franklin.png		d3/placeholder.png	000000	F		FFFFFF
+509	Hanover	d3/hanover.png		d3/placeholder.png	000000	H		FFFFFF
+510	Manchester	d3/manchester.png		d3/placeholder.png	000000	M		FFFFFF
+511	Mount St. Joseph	d3/mount-st-joseph.png		d3/placeholder.png	000000	MSJ		FFFFFF
+512	Rose-Hulman	d3/rose-hulman.png		d3/placeholder.png	000000	RH		FFFFFF
+513	Catholic	d3/catholic.png		d3/placeholder.png	000000	C		FFFFFF
+514	Juniata	d3/juniata.png		d3/placeholder.png	000000	J		FFFFFF
+515	Lycoming	d3/lycoming.png		d3/placeholder.png	000000	L		FFFFFF
+516	Moravian	d3/moravian.png		d3/placeholder.png	000000	M		FFFFFF
+517	Susquehanna	d3/susquehanna.png		d3/placeholder.png	000000	S		FFFFFF
+518	Western Connecticut	d3/western-connecticut.png		d3/placeholder.png	000000	WC		FFFFFF
+519	Wilkes	d3/wilkes.png		d3/placeholder.png	000000	W		FFFFFF
+520	Buffalo State	d3/buffalo-state.png		d3/placeholder.png	000000	B		FFFFFF
+521	Hobart	d3/hobart.png		d3/placeholder.png	000000	H		FFFFFF
+522	Ithaca	d3/ithaca.png		d3/placeholder.png	000000	I		FFFFFF
+523	Rochester	d3/rochester.png		d3/placeholder.png	000000	R		FFFFFF
+524	RPI	d3/rpi.png		d3/placeholder.png	000000	R		FFFFFF
+525	St. Lawrence	d3/st-lawrence.png		d3/placeholder.png	000000	SL		FFFFFF
+526	Union	d3/union.png		d3/placeholder.png	000000	U		FFFFFF
+527	Bridgewater State	d3/bridgewater-state.png		d3/placeholder.png	000000	B		FFFFFF
+528	Fitchburg State	d3/fitchburg-state.png		d3/placeholder.png	000000	F		FFFFFF
+529	Framingham State	d3/framingham-state.png		d3/placeholder.png	000000	F		FFFFFF
+530	Massachusetts Maritime	d3/massachusetts-maritime.png		d3/placeholder.png	000000	MM		FFFFFF
+531	Plymouth State	d3/plymouth-state.png		d3/placeholder.png	000000	P		FFFFFF
+532	Westfield State	d3/westfield-state.png		d3/placeholder.png	000000	W		FFFFFF
+533	Worcester State	d3/worcester-state.png		d3/placeholder.png	000000	W		FFFFFF
+534	UMass Dartmouth	d3/umass-dartmouth.png		d3/placeholder.png	000000	UD		FFFFFF
+535	Adrian	d3/adrian.png		d3/placeholder.png	000000	A		FFFFFF
+536	Albion	d3/albion.png		d3/placeholder.png	000000	A		FFFFFF
+537	Alma	d3/alma.png		d3/placeholder.png	000000	A		FFFFFF
+538	Calvin	d3/calvin.png		d3/placeholder.png	000000	C		FFFFFF
+539	Hope	d3/hope.png		d3/placeholder.png	000000	H		FFFFFF
+540	Kalamazoo	d3/kalamazoo.png		d3/placeholder.png	000000	K		FFFFFF
+541	Olivet	d3/olivet.png		d3/placeholder.png	000000	O		FFFFFF
+542	Trine	d3/trine.png		d3/placeholder.png	000000	T		FFFFFF
+543	Albright	d3/albright.png		d3/placeholder.png	000000	A		FFFFFF
+544	Alvernia	d3/alvernia.png		d3/placeholder.png	000000	A		FFFFFF
+545	Delaware Valley	d3/delaware-valley.png		d3/placeholder.png	000000	DV		FFFFFF
+546	Eastern	d3/eastern.png		d3/placeholder.png	000000	E		FFFFFF
+547	Fairleigh Dickinson–Florham	d3/fairleigh-dickinson-florham.png		d3/placeholder.png	000000	FDF		FFFFFF
+548	King’s	d3/king-s.png		d3/placeholder.png	000000	KS		FFFFFF
+549	Lebanon Valley	d3/lebanon-valley.png		d3/placeholder.png	000000	LV		FFFFFF
+550	Misericordia	d3/misericordia.png		d3/placeholder.png	000000	M		FFFFFF
+551	Stevenson	d3/stevenson.png		d3/placeholder.png	000000	S		FFFFFF
+552	Widener	d3/widener.png		d3/placeholder.png	000000	W		FFFFFF
+553	Beloit	d3/beloit.png		d3/placeholder.png	000000	B		FFFFFF
+554	Chicago	d3/chicago.png		d3/placeholder.png	000000	C		FFFFFF
+555	Cornell (Iowa)	d3/cornell-iowa.png		d3/placeholder.png	000000	CI		FFFFFF
+556	Grinnell	d3/grinnell.png		d3/placeholder.png	000000	G		FFFFFF
+557	Illinois College	d3/illinois-college.png		d3/placeholder.png	000000	I		FFFFFF
+558	Knox	d3/knox.png		d3/placeholder.png	000000	K		FFFFFF
+559	Lake Forest	d3/lake-forest.png		d3/placeholder.png	000000	LF		FFFFFF
+560	Lawrence	d3/lawrence.png		d3/placeholder.png	000000	L		FFFFFF
+561	Monmouth (Illinois)	d3/monmouth-illinois.png		d3/placeholder.png	000000	MI		FFFFFF
+562	Ripon	d3/ripon.png		d3/placeholder.png	000000	R		FFFFFF
+563	Augsburg	d3/augsburg.png		d3/placeholder.png	000000	A		FFFFFF
+564	Bethel	d3/bethel.png		d3/placeholder.png	000000	B		FFFFFF
+565	Carleton	d3/carleton.png		d3/placeholder.png	000000	C		FFFFFF
+566	Concordia (Moorhead)	d3/concordia-moorhead.png		d3/placeholder.png	000000	CM		FFFFFF
+567	Gustavus Adolphus	d3/gustavus-adolphus.png		d3/placeholder.png	000000	GA		FFFFFF
+568	Hamline	d3/hamline.png		d3/placeholder.png	000000	H		FFFFFF
+569	Macalester	d3/macalester.png		d3/placeholder.png	000000	M		FFFFFF
+570	Saint John’s (Minnesota)	d3/saint-john-s-minnesota.png		d3/placeholder.png	000000	SJS		FFFFFF
+571	St. Olaf	d3/st-olaf.png		d3/placeholder.png	000000	SO		FFFFFF
+572	St. Scholastica	d3/st-scholastica.png		d3/placeholder.png	000000	SS		FFFFFF
+573	Amherst	d3/amherst.png		d3/placeholder.png	000000	A		FFFFFF
+574	Bates	d3/bates.png		d3/placeholder.png	000000	B		FFFFFF
+575	Bowdoin	d3/bowdoin.png		d3/placeholder.png	000000	B		FFFFFF
+576	Colby	d3/colby.png		d3/placeholder.png	000000	C		FFFFFF
+577	Hamilton	d3/hamilton.png		d3/placeholder.png	000000	H		FFFFFF
+578	Middlebury	d3/middlebury.png		d3/placeholder.png	000000	M		FFFFFF
+579	Trinity (Connecticut)	d3/trinity-connecticut.png		d3/placeholder.png	000000	TC		FFFFFF
+580	Tufts	d3/tufts.png		d3/placeholder.png	000000	T		FFFFFF
+581	Wesleyan	d3/wesleyan.png		d3/placeholder.png	000000	W		FFFFFF
+582	Williams	d3/williams.png		d3/placeholder.png	000000	W		FFFFFF
+583	Coast Guard	d3/coast-guard.png		d3/placeholder.png	000000	CG		FFFFFF
+584	Merchant Marine	d3/merchant-marine.png		d3/placeholder.png	000000	MM		FFFFFF
+585	MIT	d3/mit.png		d3/placeholder.png	000000	M		FFFFFF
+586	Norwich	d3/norwich.png		d3/placeholder.png	000000	N		FFFFFF
+587	Salve Regina	d3/salve-regina.png		d3/placeholder.png	000000	SR		FFFFFF
+588	Springfield	d3/springfield.png		d3/placeholder.png	000000	S		FFFFFF
+589	SUNY Maritime	d3/suny-maritime.png		d3/placeholder.png	000000	SM		FFFFFF
+590	WPI	d3/wpi.png		d3/placeholder.png	000000	W		FFFFFF
+591	Christopher Newport	d3/christopher-newport.png		d3/placeholder.png	000000	CN		FFFFFF
+592	Kean	d3/kean.png		d3/placeholder.png	000000	K		FFFFFF
+593	Montclair State	d3/montclair-state.png		d3/placeholder.png	000000	M		FFFFFF
+594	Rowan	d3/rowan.png		d3/placeholder.png	000000	R		FFFFFF
+595	Salisbury	d3/salisbury.png		d3/placeholder.png	000000	S		FFFFFF
+596	Vermont State–Castleton	d3/vermont-state-castleton.png		d3/placeholder.png	000000	VC		FFFFFF
+597	William Paterson	d3/william-paterson.png		d3/placeholder.png	000000	WP		FFFFFF
+598	Denison	d3/denison.png		d3/placeholder.png	000000	D		FFFFFF
+599	DePauw	d3/depauw.png		d3/placeholder.png	000000	D		FFFFFF
+600	Kenyon	d3/kenyon.png		d3/placeholder.png	000000	K		FFFFFF
+601	Oberlin	d3/oberlin.png		d3/placeholder.png	000000	O		FFFFFF
+602	Ohio Wesleyan	d3/ohio-wesleyan.png		d3/placeholder.png	000000	OW		FFFFFF
+603	Wabash	d3/wabash.png		d3/placeholder.png	000000	W		FFFFFF
+604	Wittenberg	d3/wittenberg.png		d3/placeholder.png	000000	W		FFFFFF
+605	Wooster	d3/wooster.png		d3/placeholder.png	000000	W		FFFFFF
+606	Aurora	d3/aurora.png		d3/placeholder.png	000000	A		FFFFFF
+607	Benedictine (Illinois)	d3/benedictine-illinois.png		d3/placeholder.png	000000	BI		FFFFFF
+608	Concordia (Chicago)	d3/concordia-chicago.png		d3/placeholder.png	000000	CC		FFFFFF
+609	Concordia (Wisconsin)	d3/concordia-wisconsin.png		d3/placeholder.png	000000	CW		FFFFFF
+610	Eureka	d3/eureka.png		d3/placeholder.png	000000	E		FFFFFF
+611	Lakeland	d3/lakeland.png		d3/placeholder.png	000000	L		FFFFFF
+612	Rockford	d3/rockford.png		d3/placeholder.png	000000	R		FFFFFF
+613	St. Norbert	d3/st-norbert.png		d3/placeholder.png	000000	SN		FFFFFF
+614	Wisconsin Lutheran	d3/wisconsin-lutheran.png		d3/placeholder.png	000000	WL		FFFFFF
+615	George Fox	d3/george-fox.png		d3/placeholder.png	000000	GF		FFFFFF
+616	Lewis & Clark	d3/lewis-clark.png		d3/placeholder.png	000000	LC		FFFFFF
+617	Linfield	d3/linfield.png		d3/placeholder.png	000000	L		FFFFFF
+618	Pacific (Oregon)	d3/pacific-oregon.png		d3/placeholder.png	000000	PO		FFFFFF
+619	Pacific Lutheran	d3/pacific-lutheran.png		d3/placeholder.png	000000	PL		FFFFFF
+620	Puget Sound	d3/puget-sound.png		d3/placeholder.png	000000	PS		FFFFFF
+621	Whitworth	d3/whitworth.png		d3/placeholder.png	000000	W		FFFFFF
+622	Willamette	d3/willamette.png		d3/placeholder.png	000000	W		FFFFFF
+623	Baldwin Wallace	d3/baldwin-wallace.png		d3/placeholder.png	000000	BW		FFFFFF
+624	Capital	d3/capital.png		d3/placeholder.png	000000	C		FFFFFF
+625	Heidelberg	d3/heidelberg.png		d3/placeholder.png	000000	H		FFFFFF
+626	John Carroll	d3/john-carroll.png		d3/placeholder.png	000000	JC		FFFFFF
+627	Marietta	d3/marietta.png		d3/placeholder.png	000000	M		FFFFFF
+628	Mount Union	d3/mount-union.png		d3/placeholder.png	000000	MU		FFFFFF
+629	Muskingum	d3/muskingum.png		d3/placeholder.png	000000	M		FFFFFF
+630	Ohio Northern	d3/ohio-northern.png		d3/placeholder.png	000000	ON		FFFFFF
+631	Otterbein	d3/otterbein.png		d3/placeholder.png	000000	O		FFFFFF
+632	Wilmington	d3/wilmington.png		d3/placeholder.png	000000	W		FFFFFF
+633	Averett	d3/averett.png		d3/placeholder.png	000000	A		FFFFFF
+634	Bridgewater (Virginia)	d3/bridgewater-virginia.png		d3/placeholder.png	000000	BV		FFFFFF
+635	Ferrum	d3/ferrum.png		d3/placeholder.png	000000	F		FFFFFF
+636	Guilford	d3/guilford.png		d3/placeholder.png	000000	G		FFFFFF
+637	Hampden-Sydney	d3/hampden-sydney.png		d3/placeholder.png	000000	HS		FFFFFF
+638	Randolph-Macon	d3/randolph-macon.png		d3/placeholder.png	000000	RM		FFFFFF
+639	Roanoke	d3/roanoke.png		d3/placeholder.png	000000	R		FFFFFF
+640	Shenandoah	d3/shenandoah.png		d3/placeholder.png	000000	S		FFFFFF
+641	Washington & Lee	d3/washington-lee.png		d3/placeholder.png	000000	WL		FFFFFF
+642	Allegheny	d3/allegheny.png		d3/placeholder.png	000000	A		FFFFFF
+643	Bethany	d3/bethany.png		d3/placeholder.png	000000	B		FFFFFF
+644	Case Western Reserve	d3/case-western-reserve.png		d3/placeholder.png	000000	CWR		FFFFFF
+645	Geneva	d3/geneva.png		d3/placeholder.png	000000	G		FFFFFF
+646	Grove City	d3/grove-city.png		d3/placeholder.png	000000	GC		FFFFFF
+647	Hiram	d3/hiram.png		d3/placeholder.png	000000	H		FFFFFF
+648	Saint Francis (Pennsylvania)	d3/saint-francis-pennsylvania.png		d3/placeholder.png	000000	SFP		FFFFFF
+649	Saint Vincent	d3/saint-vincent.png		d3/placeholder.png	000000	SV		FFFFFF
+650	Thiel	d3/thiel.png		d3/placeholder.png	000000	T		FFFFFF
+651	Washington & Jefferson	d3/washington-jefferson.png		d3/placeholder.png	000000	WJ		FFFFFF
+652	Waynesburg	d3/waynesburg.png		d3/placeholder.png	000000	W		FFFFFF
+653	Westminster (Pennsylvania)	d3/westminster-pennsylvania.png		d3/placeholder.png	000000	WP		FFFFFF
+654	Berry	d3/berry.png		d3/placeholder.png	000000	B		FFFFFF
+655	Centre	d3/centre.png		d3/placeholder.png	000000	C		FFFFFF
+656	Maryville (Tennessee)	d3/maryville-tennessee.png		d3/placeholder.png	000000	MT		FFFFFF
+657	Millsaps	d3/millsaps.png		d3/placeholder.png	000000	M		FFFFFF
+658	Rhodes	d3/rhodes.png		d3/placeholder.png	000000	R		FFFFFF
+659	Sewanee	d3/sewanee.png		d3/placeholder.png	000000	S		FFFFFF
+660	Southwestern	d3/southwestern.png		d3/placeholder.png	000000	S		FFFFFF
+661	Trinity (Texas)	d3/trinity-texas.png		d3/placeholder.png	000000	TT		FFFFFF
+662	Azusa Pacific	d3/azusa-pacific.png		d3/placeholder.png	000000	AP		FFFFFF
+663	California Lutheran	d3/california-lutheran.png		d3/placeholder.png	000000	CL		FFFFFF
+664	Chapman	d3/chapman.png		d3/placeholder.png	000000	C		FFFFFF
+665	Claremont-Mudd-Scripps	d3/claremont-mudd-scripps.png		d3/placeholder.png	000000	CMS		FFFFFF
+666	La Verne	d3/la-verne.png		d3/placeholder.png	000000	LV		FFFFFF
+667	Pomona-Pitzer	d3/pomona-pitzer.png		d3/placeholder.png	000000	PP		FFFFFF
+668	Redlands	d3/redlands.png		d3/placeholder.png	000000	R		FFFFFF
+669	Whittier	d3/whittier.png		d3/placeholder.png	000000	W		FFFFFF
+670	Austin	d3/austin.png		d3/placeholder.png	000000	A		FFFFFF
+671	Centenary	d3/centenary.png		d3/placeholder.png	000000	C		FFFFFF
+672	Gallaudet	d3/gallaudet.png		d3/placeholder.png	000000	G		FFFFFF
+673	Hendrix	d3/hendrix.png		d3/placeholder.png	000000	H		FFFFFF
+674	Lyon	d3/lyon.png		d3/placeholder.png	000000	L		FFFFFF
+675	Texas Lutheran	d3/texas-lutheran.png		d3/placeholder.png	000000	TL		FFFFFF
+676	Crown	d3/crown.png		d3/placeholder.png	000000	C		FFFFFF
+677	Greenville	d3/greenville.png		d3/placeholder.png	000000	G		FFFFFF
+678	Martin Luther	d3/martin-luther.png		d3/placeholder.png	000000	ML		FFFFFF
+679	Minnesota Morris	d3/minnesota-morris.png		d3/placeholder.png	000000	MM		FFFFFF
+680	Northwestern (Minnesota)	d3/northwestern-minnesota.png		d3/placeholder.png	000000	NM		FFFFFF
+681	Westminster (Missouri)	d3/westminster-missouri.png		d3/placeholder.png	000000	WM		FFFFFF
+682	Belhaven	d3/belhaven.png		d3/belhaven.png	081F40	B		C5203E
+683	Brevard	d3/brevard.png		d3/brevard.png	081F40	B		C5203E
+684	Greensboro	d3/greensboro.png		d3/greensboro.png	081F40	G		C5203E
+685	Huntingdon	d3/huntingdon.png		d3/huntingdon.png	081F40	H		C5203E
+686	LaGrange	d3/lagrange.png		d3/lagrange.png	081F40	L		C5203E
+687	Methodist	d3/methodist.png		d3/methodist.png	081F40	M		C5203E
+688	North Carolina Wesleyan	d3/north-carolina-wesleyan.png		d3/north-carolina-wesleyan.png	081F40	NCW		C5203E
+689	Southern Virginia	d3/southern-virginia.png		d3/southern-virginia.png	081F40	SV		C5203E
+690	Wisconsin–Eau Claire	d3/wisconsin-eau-claire.png		d3/placeholder.png	000000	WEC		FFFFFF
+691	Wisconsin–La Crosse	d3/wisconsin-la-crosse.png		d3/placeholder.png	000000	WLC		FFFFFF
+692	Wisconsin–Oshkosh	d3/wisconsin-oshkosh.png		d3/placeholder.png	000000	WO		FFFFFF
+693	Wisconsin–Platteville	d3/wisconsin-platteville.png		d3/placeholder.png	000000	WP		FFFFFF
+694	Wisconsin–River Falls	d3/wisconsin-river-falls.png		d3/placeholder.png	000000	WRF		FFFFFF
+695	Wisconsin–Stevens Point	d3/wisconsin-stevens-point.png		d3/placeholder.png	000000	WSP		FFFFFF
+696	Wisconsin–Stout	d3/wisconsin-stout.png		d3/placeholder.png	000000	WS		FFFFFF
+697	Wisconsin–Whitewater	d3/wisconsin-whitewater.png		d3/placeholder.png	000000	WW		FFFFFF
+698	Keystone	d3/keystone.png		d3/placeholder.png	000000	K		FFFFFF
+699	University of New England			d3/placeholder.png	000000	UNE		FFFFFF
+700	Hilbert			d3/placeholder.png	000000	HIL		FFFFFF
+701	Washington University			d3/placeholder.png	000000	WASHU		FFFFFF
+702	Dean			d3/placeholder.png	000000	Bulldogs		FFFFFF

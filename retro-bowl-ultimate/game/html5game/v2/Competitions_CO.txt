@@ -158,11 +158,46 @@ uid	name	conference	division	active	type	time	seed_time	cycle	scheme	cat	city	st
 254	Mid-America Intercollegiate Athletics Association	54	0	1	tb	1	0								std			none		none	none	none		
 255	Rocky Mountain Athletic Conference	55	0	1	tb	1	0								std			none		none	none	none		
 256	D2 Independents	56	0	1	tb	1	0								std			none		none	none	none		
+257	American Rivers Conference	57	0	1	tb	1	0								std			none		none	none	none
+258	American Southwest Conference	58	0	1	tb	1	0								std			none		none	none	none
+259	Centennial Conference	59	0	1	tb	1	0								std			none		none	none	none
+260	College Conference of Illinois & Wisconsin (CCIW)	60	0	1	tb	1	0								std			none		none	none	none
+261	Conference of New England	61	0	1	tb	1	0								std			none		none	none	none
+262	Empire 8	62	0	1	tb	1	0								std			none		none	none	none
+263	Heartland Collegiate Athletic Conference	63	0	1	tb	1	0								std			none		none	none	none
+264	Landmark Conference	64	0	1	tb	1	0								std			none		none	none	none
+265	Liberty League	65	0	1	tb	1	0								std			none		none	none	none
+266	Massachusetts State Collegiate Athletic Conference	66	0	1	tb	1	0								std			none		none	none	none
+267	Michigan Intercollegiate Athletic Association (MIAA)	67	0	1	tb	1	0								std			none		none	none	none
+268	Middle Atlantic Conference	68	0	1	tb	1	0								std			none		none	none	none
+269	Midwest Conference	69	0	1	tb	1	0								std			none		none	none	none
+270	Minnesota Intercollegiate Athletic Conference (MIAC)	70	0	1	tb	1	0								std			none		none	none	none
+271	New England Small College Athletic Conference (NESCAC)	71	0	1	tb	1	0								std			none		none	none	none
+272	New England Women’s and Men’s Athletic Conference (NEWMAC)	72	0	1	tb	1	0								std			none		none	none	none
+273	New Jersey Athletic Conference (NJAC)	73	0	1	tb	1	0								std			none		none	none	none
+274	North Coast Athletic Conference (NCAC)	74	0	1	tb	1	0								std			none		none	none	none
+275	Northern Athletics Collegiate Conference (NACC)	75	0	1	tb	1	0								std			none		none	none	none
+276	Northwest Conference	76	0	1	tb	1	0								std			none		none	none	none
+277	Ohio Athletic Conference (OAC)	77	0	1	tb	1	0								std			none		none	none	none
+278	Old Dominion Athletic Conference (ODAC)	78	0	1	tb	1	0								std			none		none	none	none
+279	Presidents’ Athletic Conference (PAC)	79	0	1	tb	1	0								std			none		none	none	none
+280	Southern Athletic Association (SAA)	80	0	1	tb	1	0								std			none		none	none	none
+281	Southern California Intercollegiate Athletic Conference (SCIAC)	81	0	1	tb	1	0								std			none		none	none	none
+282	Southern Collegiate Athletic Conference (SCAC)	82	0	1	tb	1	0								std			none		none	none	none
+283	Upper Midwest Athletic Conference (UMAC)	83	0	1	tb	1	0								std			none		none	none	none
+284	USA South Athletic Conference	84	0	1	tb	1	0								std			none		none	none	none
+285	Wisconsin Intercollegiate Athletic Conference (WIAC)	85	0	1	tb	1	0								std			none		none	none	none
+286	D3 Independents	86	0	1	tb	1	0								std			none		none	none	none
 4101	NCAA Division II Super Region 1 Playoff			1	ch	17	16		d2_sr1						std	tier:3; num:8; tm:win:240,241,242,243; tm:excl_any:244,245,246,247,248,249,250,251,252,253,254,255,256; tm:rank_fill; sort:rank; rnd:5-8;		none		none	none	none	misc	ed:finals:3
 4102	NCAA Division II Super Region 2 Playoff			1	ch	17	16		d2_sr2						std	tier:3; num:8; tm:win:244,245,246; tm:excl_any:240,241,242,243,248,249,250,251,252,253,254,255,256; tm:rank_fill; sort:rank; rnd:5-8;		none		none	none	none	misc	ed:finals:3
 4103	NCAA Division II Super Region 3 Playoff			1	ch	17	16		d2_sr3						std	tier:3; num:8; tm:win:248,249,250,251; tm:excl_any:240,241,242,243,244,245,246,247,252,253,254,255,256; tm:rank_fill; sort:rank; rnd:5-8;		none		none	none	none	misc	ed:finals:3
 4104	NCAA Division II Super Region 4 Playoff			1	ch	17	16		d2_sr4						std	tier:3; num:8; tm:win:252,253,254,255; tm:excl_any:240,241,242,243,244,245,246,247,248,249,250,251; tm:rank_fill; sort:rank; rnd:5-8;		none		none	none	none	misc	ed:finals:3
 4100	NCAA Division II Football National Championship			1	ch	20	20		d2_final	f	McKinney	TX			std	tier:3; num:4; tm:c_win:4101,4102,4103,4104; sort:rank;		cv_wl		h_champ	v_gold	cc30	misc	ed:finals:3
+4201	NCAA Division III Playoff Region 1			1	ch	17	16		d3_sr1						std	tier:4; num:8; tm:win:257,258,259,260,261,262,263,264; tm:excl_any:265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286; tm:rank_fill; sort:rank; rnd:5-8;		none		none	none	none	misc	ed:finals:3
+4202	NCAA Division III Playoff Region 2			1	ch	17	16		d3_sr2						std	tier:4; num:8; tm:win:265,266,267,268,269,270,271,272; tm:excl_any:257,258,259,260,261,262,263,264,273,274,275,276,277,278,279,280,281,282,283,284,285,286; tm:rank_fill; sort:rank; rnd:5-8;		none		none	none	none	misc	ed:finals:3
+4203	NCAA Division III Playoff Region 3			1	ch	17	16		d3_sr3						std	tier:4; num:8; tm:win:273,274,275,276,277,278,279; tm:excl_any:257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,280,281,282,283,284,285,286; tm:rank_fill; sort:rank; rnd:5-8;		none		none	none	none	misc	ed:finals:3
+4204	NCAA Division III Playoff Region 4			1	ch	17	16		d3_sr4						std	tier:4; num:8; tm:win:280,281,282,283,284,285,286; tm:excl_any:257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279; tm:rank_fill; sort:rank; rnd:5-8;		none		none	none	none	misc	ed:finals:3
+4200	NCAA Division III Football National Championship			1	ch	20	20		d3_final	f	McKinney	TX			std	tier:4; num:4; tm:c_win:4201,4202,4203,4204; sort:rank;		cv_wl		h_champ	v_gold	cc30	misc	ed:finals:3
 7100	CIAA Championship Game			1	gm	15	15			cc			tm:best_2:40	tm:best_1:40	std			cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:40
 7101	PSAC Championship Game			1	gm	15	15			cc			tm:best_2:43	tm:best_1:43	std			cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:43
 7102	SIAC Championship Game			1	gm	15	15			cc			tm:best_2:46	tm:best_1:46	std			cv_w		h_confCh	v_silver	rc5	champ_games	ed:conf_champ:46
