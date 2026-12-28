@@ -5,8 +5,7 @@
 This is a public D3 test build, not a finished expansion. The current data
 contains 244 D3 teams, UIDs 459-702. A matching count does not establish that
 the roster or all conference memberships are correct; comprehensive
-verification remains. Career Mode integration and the team editor are not
-part of this test release.
+verification remains. Career Mode integration is not part of this test release.
 
 The four additions to the supplied 240-school list are University of New
 England, Hilbert, Washington University, and Dean. The conference data also
@@ -19,31 +18,12 @@ changes were checked against conference standings and Dean's football schedule:
 - https://midwestconference.org/standings.aspx?path=football&view=default
 - https://deanbulldogs.com/sports/football/schedule/2026
 
-## Team editor work in progress
+## Game menu
 
-The `feature/team-editor` branch now has an in-game editor entry, an
-all-division school/conference picker, a native pixel-player preview, and
-UID-isolated local storage for editable team names, abbreviations, and four
-uniform kits. Uniform edits are layered onto copied rows returned by the
-existing college uniform lookup, so the shipped default and dynasty uniform
-files are not rewritten. The editor converts RGB picker values to the
-GameMaker BGR color order and makes additional home/away/alt1/alt2 columns
-available to the existing uniform-choice logic.
-
-Browser checks opened the editor, loaded FBS and D3 conferences, selected a
-D3 school, updated its native preview, persisted edits across reload, and
-verified the actual native uniform lookup returns the edited team name,
-abbreviation, and converted kit color. The mobile editor uses a stacked
-layout; the shared picker was adjusted to keep all four division tabs in its
-480-pixel stage. A full Exhibition and Career match with edited uniforms has
-not yet been played through.
-
-The current game data has no editable school-logo asset binding or stadium-name
-field. Conference/division changes would require coordinating team maps,
-schedules, standings, and saves, so those controls are intentionally not
-exposed. The uniform table has no independent jersey-number color; the editor
-does not offer a preview-only control for it. These remain blockers to calling
-the full requested identity editor complete.
+The supplied homepage artwork is the actual game launch screen. Transparent,
+keyboard-accessible hotspots call the existing Coach Mode, Career, Continue,
+Exhibition, How to Play, Settings, and Credits actions; the game engine and
+native menus remain in place. The in-game Team Editor has been removed.
 
 ## Completed in this working branch
 
@@ -60,6 +40,8 @@ the full requested identity editor complete.
   in a purple/gold pixel-art theme. Updated browser/app colors and social
   preview images to match. The image loads at its native 1672x941 dimensions
   and scales without horizontal overflow in a 390px-wide browser.
+- Reused that artwork as the in-game launch screen, with transparent hotspots
+  for the existing game-menu actions.
 - Corrected the 240 existing D3 `Teams_CO.txt` records to the native 25-column
   format. The previous `starting` field contained color strings, which caused
   GameMaker's numeric conversion to fail during startup.
@@ -106,18 +88,15 @@ clean-console startup have not been verified.
 
 ## Remaining work
 
-- Play edited uniforms through a complete Exhibition game and a Career game,
-  including an existing Career save, and verify both sides' selected kits.
-  The preview and native-row lookup alone are not end-to-end gameplay tests.
-- Decide whether to implement safe native school-logo bindings and coordinated
-  conference/division schedule updates; stadium names and independent number
-  color have no corresponding fields in the current game data.
 - Verify and reconcile the current 244-school roster and conference memberships.
 - D3 Career Mode is deferred at the user's request. Experimental offer,
   recruiting, and transfer changes are excluded from this test release.
 - Verify USA South's existing logos, colors and football-uniform references.
   Other D3 conferences may retain replaceable black-and-white placeholders.
   Verify that placeholders and uniform choices actually render in gameplay.
+- Replace the remaining D3 logo placeholders with verified school-specific
+  artwork and create four uniform combinations from the supplied helmet
+  reference; this artwork work is not complete.
 - Create the requested school-specific end zones; these are not complete.
 - Verify complete rosters and the D3 schedule in an actual game season.
 - Play through D3 postseason fixtures and verify standings/rankings, Career Mode destinations,

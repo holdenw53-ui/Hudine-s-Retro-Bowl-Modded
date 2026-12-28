@@ -1,147 +1,75 @@
-/* Main menu: the logo panel and a grid of folders. Each one presses the game's own hidden button. */
+/* Use the supplied game-homepage artwork as the visible menu.
+   Transparent controls forward clicks to the game's original menu actions. */
 (function () {
-  const UI = window.RBC27UI;
-  /* name, game button, caption, full layout [x, y, w, h] */
   const rows = [
-    ["CONTINUE", "#rbh-backups", "YOUR SAVES", [164, 172, 147, 40]],
-    ["COACH MODE", "#rbh-play-dynasty", "HIGH SCHOOL, COLLEGE OR NFL", [164, 52, 147, 112]],
-    ["MY CAREER", "#rbh-play-career", "HIGH SCHOOL TO THE PROS", [319, 52, 147, 112]],
-    ["EXHIBITION", "#rbh-play-exhibition", "PICK TWO TEAMS AND PLAY", [319, 172, 147, 40]],
-    ["HOW TO PLAY", '#rbh-howto', "", [164, 220, 72, 34]],
-    ["SETTINGS", '[data-act="options"]', "", [242, 220, 72, 34]],
-    ["CREDITS", "#rbh-credits-tile", "", [320, 220, 72, 34]],
-    ["TEAM EDITOR", "", "", [398, 220, 68, 34]]
+    ["COACH MODE", "#rbh-play-dynasty", [18, 60, 166, 28]],
+    ["MY CAREER", "#rbh-play-career", [21, 92, 163, 21]],
+    ["CONTINUE", "#rbh-backups", [21, 116, 163, 21]],
+    ["EXHIBITION", "#rbh-play-exhibition", [21, 139, 163, 21]],
+    ["HOW TO PLAY", "#rbh-howto", [6, 242, 83, 19]],
+    ["SETTINGS", '[data-act="options"]', [90, 242, 73, 19]],
+    ["CREDITS", "#rbh-credits-tile", [164, 242, 72, 19]]
   ];
-  const place = (box) => UI.at(box[0], box[1], box[2], box[3]);
-  /* The desktop app already is the app, and so is a home screen icon. */
-  const inApp = /Electron|RBUApp/.test(navigator.userAgent) || navigator.standalone === true ||
-    window.matchMedia?.("(display-mode: standalone)").matches;
-
-  /* GET THE APP: downloads come from the repo's "apps" release. */
-  const RELEASE = "https://github.com/jaxsonbunch/retro-bowl-modded/releases/download/apps/Retro-Bowl-Ultimate-";
-  const text = (y, body, cls, x, w) => '<p class="rbm-t ' + (cls || "") + '" style="' + UI.at(x, y, w || 204) + '">' + body + "</p>";
-  const btn = (label, box, attrs) => UI.button("<b>" + label + "</b>", { cls: "rbm-small", attrs: Object.assign({ style: place(box) }, attrs) });
-  const file = (label, name, box) => '<a class="rbc-ui-btn rbm-small" href="' + RELEASE + name + (name === "Android" ? ".apk" : ".zip") +
-    '" target="_blank" rel="noopener" data-app="got-' + (name.startsWith("Mac") ? "mac" : name.toLowerCase()) + '" style="' + place(box) +
-    '"><b>' + label + "</b></a>";
-  const devices = {
-    list: () => file("ANDROID", "Android", [256, 70, 96, 34]) + file("WINDOWS", "Windows", [360, 70, 96, 34]) +
-      btn("MAC", [256, 112, 96, 34], { "data-app": "mac" }) + file("LINUX", "Linux", [360, 112, 96, 34]) +
-      text(160, "THE SAME GAME AS THE SITE.<br>THE APPS PLAY OFFLINE AND<br>UPDATE THEMSELVES.", "", 254) +
-      text(196, "NEED HELP? ASK IN OUR DISCORD", "rbm-gold", 254),
-    mac: () => text(74, "WHICH MAC?", "rbm-gold", 254) + file("APPLE CHIP", "Mac-Apple-Silicon", [256, 90, 96, 34]) +
-      file("INTEL CHIP", "Mac-Intel", [360, 90, 96, 34]) +
-      text(136, "APPLE MENU > ABOUT THIS MAC<br>SHOWS WHICH ONE YOU HAVE", "", 254) +
-      btn("OTHER DEVICES", [294, 178, 124, 30], { "data-app": "list" }),
-    "got-android": () => got("OPEN THE FILE AND ALLOW YOUR<br>BROWSER TO INSTALL IT.<br><br>THE FIRST OPEN DOWNLOADS THE<br>GAME (ABOUT 110 MB). AFTER<br>THAT IT PLAYS OFFLINE."),
-    "got-windows": () => got("UNZIP THE FILE, THEN OPEN<br>RETRO BOWL ULTIMATE.<br><br>IF WINDOWS WARNS YOU, PRESS<br>MORE INFO, THEN RUN ANYWAY."),
-    "got-mac": () => got("UNZIP THE FILE, THEN OPEN<br>RETRO BOWL ULTIMATE.<br><br>IF THE MAC BLOCKS IT: SYSTEM<br>SETTINGS > PRIVACY AND SECURITY ><br>OPEN ANYWAY."),
-    "got-linux": () => got("UNZIP THE FILE, THEN RUN<br>THE RETRO BOWL ULTIMATE FILE<br>INSIDE THE FOLDER.")
-  };
-  const got = (how) => text(74, "DOWNLOAD STARTED", "rbm-gold", 254) + text(94, how, "rbm-steps", 254) +
-    btn("OTHER DEVICES", [294, 178, 124, 30], { "data-app": "list" });
-  function appScreen(view) {
-    const frame = (x, title) => '<div class="rbc-ui-frame" style="' + UI.at(x, 52, 220, 164) + '"><div class="rbc-ui-ft"><span>' + title + "</span></div></div>";
-    return "<h1 style=\"" + UI.at(0, 10, 480) + "\">GET THE APP</h1>" + frame(14, "IPHONE AND IPAD") + frame(246, "OTHER DEVICES") +
-      text(70, "ADD TO HOME SCREEN", "rbm-gold", 22) +
-      text(90, "1. OPEN RBMOD.TECH/<br>RETRO-BOWL-ULTIMATE IN SAFARI<br><br>2. TAP SHARE<br><br>3. ADD TO HOME SCREEN<br><br>4. PLAY FROM THE NEW ICON", "rbm-steps", 22) +
-      text(188, "FULL SCREEN, ALWAYS UP TO DATE", "", 22) +
-      devices[view]() +
-      btn("BACK", [14, 226, 70, 28], { "data-app": "close" }) + btn("PLAY IN BROWSER", [336, 226, 130, 28], { "data-app": "close" });
-  }
+  const needsEngine = new Set([0, 1, 2, 3, 5]);
 
   function mount() {
     const home = document.getElementById("rbc-home");
-    if (!home) return requestAnimationFrame(mount);
+    const stage = home?.querySelector(".rbc-ui-stage");
+    if (!stage || !window.RBC27UI) return requestAnimationFrame(mount);
+    const UI = window.RBC27UI;
+
     const menu = document.createElement("div");
     menu.id = "rbm";
-    menu.innerHTML = '<h1 style="' + UI.at(0, 10, 480) + '">RETRO BOWL ULTIMATE</h1><p style="' + UI.at(0, 31, 480) + '">BY JAXSON BUNCH</p>' +
-      '<div class="rbc-ui-frame" style="' + UI.at(14, 52, 140, 202) + '"><div class="rbc-ui-ft"><span>TAZ NETWORK</span></div></div>' +
-      '<img id="rbm-logo" src="icons/menu-logo.png" alt="" style="' + UI.at(24, 72, 120, 120) + '">' +
-      '<p class="rbm-note" style="' + UI.at(14, inApp ? 214 : 191, 140) + '">ORIGINAL MOD<br>BY TFM</p>' +
-      (inApp ? "" : UI.button("<b>GET THE APP</b>", { cls: "rbm-small", attrs: { "data-app": "open", style: place([22, 218, 124, 28]) } })) +
-      rows.map(([name, , caption, box], i) => UI.button("<b>" + name + "</b>" + (caption ? "<small>" + caption + "</small>" : ""),
-        { cls: box[3] > 60 ? "rbm-big" : box[3] < 36 ? "rbm-small" : "", attrs: { "data-row": String(i), style: place(box) } })).join("");
-    home.querySelector(".rbc-ui-stage").appendChild(menu);
-    const app = document.createElement("div");
-    app.id = "rbm-app";
-    menu.appendChild(app);
-    menu.addEventListener("click", (e) => {
-      const a = e.target.closest("[data-app]");
-      if (a) {
-        e.stopPropagation();
-        const to = a.dataset.app;
-        /* Let a download link be followed before the screen changes under it. */
-        setTimeout(() => {
-          menu.classList.toggle("rbm-app-open", to !== "close");
-          app.innerHTML = to === "close" ? "" : appScreen(to === "open" ? "list" : to);
-        });
-        return;
-      }
-      const b = e.target.closest("[data-row]");
-      if (!b) return;
-      e.stopPropagation();
-      if (Number(b.dataset.row) === 7) {
-        window.RBTeamEditor?.open();
-        return;
-      }
-      press(b.dataset.row);
-    });
-    /* These need the engine. The game's own buttons stay disabled until it is up
-       and would swallow the click, so remember it and run it when ready. */
-    const needsEngine = [0, 1, 2, 3, 5];
-    const ready = () => !!window.RBC27Home?.state?.ready;
+    menu.innerHTML = '<img class="rbm-art" src="icons/game-homepage.png" alt="Retro Bowl Ultimate main menu">' +
+      rows.map(([label, , box], i) => {
+        const position = UI.at(box[0], box[1], box[2], box[3]);
+        return '<button type="button" class="rbm-hotspot" data-row="' + i + '" aria-label="' + label +
+          '" title="' + label + '" style="' + position + '"></button>';
+      }).join("");
+    stage.appendChild(menu);
+
+    const css = document.createElement("style");
+    css.textContent = "#rbc-home{--rbc-gp:min(100vw / 480,100vh / 270)}" +
+      "@supports(height:100dvh){#rbc-home{--rbc-gp:min(100vw / 480,100dvh / 270)}}" +
+      "#rbm{position:absolute;inset:0;z-index:2}" +
+      "#rbm .rbm-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}" +
+      "#rbm .rbm-hotspot{position:absolute;z-index:1;box-sizing:border-box;padding:0;border:0;background:transparent;box-shadow:none;color:transparent;cursor:pointer;appearance:none}" +
+      "#rbm .rbm-hotspot:hover{background:rgba(150,90,255,.12)}" +
+      "#rbm .rbm-hotspot:focus-visible{outline:2px solid #ffd84a;outline-offset:1px}" +
+      "#rbc-home:not(.rbh-show-slots) .rbc-ui-stage>:not(#rbm):not(#rbh-toast){display:none!important}" +
+      "#rbc-home.rbh-show-slots #rbm{pointer-events:none}" +
+      "#rbc-home.rbh-show-slots #rbm>*{display:none}" +
+      "#rbc-home.rbh-show-slots :is(.rbh-band,.rbh-title){display:none}" +
+      "#rbc-home.rbh-show-slots #rbh-slots{transform:translateY(" + UI.gp(6) + ")}" +
+      "#rbc-home #rbh-heading{left:0!important;top:" + UI.gp(31) + "!important;width:100%;text-align:center;color:var(--rbu-gold,#b59b5f);font-size:" + UI.gp(7) + "}";
+    document.head.appendChild(css);
+
     let waiting = null;
-    function press(row) {
-      if (needsEngine.includes(Number(row)) && !ready()) {
+    const ready = () => !!window.RBC27Home?.state?.ready;
+    function checkReady() {
+      if (waiting === null) return;
+      if (!ready()) {
+        setTimeout(checkReady, 100);
+        return;
+      }
+      const row = waiting;
+      waiting = null;
+      menu.querySelector(".rbm-wait")?.classList.remove("rbm-wait");
+      home.querySelector(rows[row][1])?.click();
+    }
+    menu.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-row]");
+      if (!button) return;
+      event.stopPropagation();
+      const row = Number(button.dataset.row);
+      if (needsEngine.has(row) && !ready()) {
         waiting = row;
-        menu.querySelector('[data-row="' + row + '"]').classList.add("rbm-wait");
+        button.classList.add("rbm-wait");
+        setTimeout(checkReady, 100);
         return;
       }
       home.querySelector(rows[row][1])?.click();
-    }
-    const gold = "var(--rbu-gold,#b59b5f)";
-    const css = document.createElement("style");
-    css.textContent = "#rbc-home #rbh-toast{z-index:9;top:" + UI.gp(50) + "!important;bottom:auto!important}#rbm{position:absolute;inset:0}" +
-      "#rbm h1,#rbm p,#rbm .rbc-ui-btn,#rbm .rbc-ui-frame,#rbm-logo{position:absolute;box-sizing:border-box}" +
-      "#rbc-home:not(.rbh-show-slots) .rbc-ui-stage>:not(#rbm):not(#rbh-toast){display:none!important}" +
-      "#rbc-home.rbh-show-slots #rbm{pointer-events:none}#rbc-home.rbh-show-slots #rbm>:not(h1){display:none}" +
-      /* the save screen wears the same header as this menu */
-      "#rbc-home.rbh-show-slots :is(.rbh-band,.rbh-title){display:none}" +
-      /* save cards start level with the menu panels, clear of the subtitle */
-      "#rbc-home.rbh-show-slots #rbh-slots{transform:translateY(" + UI.gp(6) + ")}" +
-      "#rbc-home #rbh-heading{left:0!important;top:" + UI.gp(31) + "!important;width:100%;text-align:center;color:" + gold + ";font-size:" + UI.gp(7) + "}" +
-      "#rbm-logo{object-fit:contain;image-rendering:pixelated}" +
-      "#rbm h1,#rbm p{margin:0;text-align:center;font-weight:400}#rbm h1{font-size:" + UI.gp(17) + "}#rbm p{color:" + gold + ";font-size:" + UI.gp(7) + "}" +
-      "#rbm p.rbm-note{line-height:1.6}" +
-      "#rbm .rbc-ui-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:" + UI.gp(4) + ";padding:0;font-size:" + UI.gp(9) + "}" +
-      "#rbm .rbm-wait{opacity:.6;cursor:progress}#rbm .rbm-wait b::after{content:' ...'}" +
-      "#rbm .rbc-ui-btn b{font-weight:400}#rbm .rbc-ui-btn small{color:" + gold + ";font-size:" + UI.gp(5.5) + "}" +
-      "#rbm.rbm-app-open>:not(#rbm-app){display:none!important}#rbm-app{position:absolute;inset:0;pointer-events:none}#rbm-app>*{pointer-events:auto}" +
-      "#rbm a.rbc-ui-btn{text-decoration:none;color:inherit}" +
-      "#rbm p.rbm-t{font-size:" + UI.gp(6) + ";line-height:1.6;color:inherit}#rbm p.rbm-gold{color:" + gold + ";font-size:" + UI.gp(7) + "}" +
-      "#rbm .rbm-big{gap:" + UI.gp(9) + ";font-size:" + UI.gp(13) + "}#rbm .rbm-small{white-space:nowrap;font-size:" + UI.gp(6.5) + "}";
-    document.head.appendChild(css);
-    const btns = menu.querySelectorAll("[data-row]");
-    let shown;
-    (function sync() {
-      if (waiting !== null && ready()) {
-        const row = waiting;
-        waiting = null;
-        menu.querySelector(".rbm-wait")?.classList.remove("rbm-wait");
-        press(row);
-      }
-      let saved = false;
-      try { const S = window.RBC27Saves; saved = ["dynasty", "career"].some((m) => S.list(m).some((r) => !r.empty)); } catch (_) {}
-      if (saved !== shown) {
-        shown = saved;
-        btns[0].style.display = saved ? "" : "none";
-        /* Exhibition takes the whole row while there is nothing to continue */
-        btns[3].style.left = UI.gp(saved ? 319 : 164);
-        btns[3].style.width = UI.gp(saved ? 147 : 302);
-      }
-      setTimeout(sync, waiting === null ? 500 : 100);
-    })();
+    });
   }
   mount();
 })();
