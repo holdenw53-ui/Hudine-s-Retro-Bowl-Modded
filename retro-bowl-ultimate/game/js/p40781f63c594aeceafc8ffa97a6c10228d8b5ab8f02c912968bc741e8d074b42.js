@@ -9,7 +9,7 @@
  *  - SCHEDULE (postseason): logos and ranks beside the two school names.
  *  - RANKING: a logo in the gap between the 1(1) rank and the school name.
  *
- * Ranks are each school's own division poll (FBS, FCS, D2), read from the
+ * Ranks are each school's own division poll (FBS, FCS, D2, D3), read from the
  * native ranking arrays the same way the dynasty schedule timeline does
  * (never s_subdivision_get_team_ranking, which recalculates while drawing).
  * Logos come from the shared team-card sprite cache (RBC27TeamCards); a
@@ -54,7 +54,7 @@
     if (!m || !Array.isArray(m.gmlsubdiv_data)) return rankCache.map;
     try { if (root.gml_Script_s_is_preseason_for_ranking(m, m)) return new Map(); } catch (_) {}
     var lists = [], stamp = [m.gmlyear, m.gmlweek];
-    for (var tier = 1; tier <= 3; tier++) {
+    for (var tier = 1; tier <= 4; tier++) {
       var sub = null;
       try { sub = root.yyInst(m, m, m.gmlsubdiv_data[tier]); } catch (_) {}
       var list = sub && Array.isArray(sub.gmlrankings) ? sub.gmlrankings : [];

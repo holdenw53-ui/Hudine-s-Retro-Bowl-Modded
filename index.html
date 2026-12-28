@@ -17,25 +17,25 @@
 <meta name="rating" content="general">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta name="msapplication-TileColor" content="#0b3069">
+<meta name="msapplication-TileColor" content="#180b3b">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Retro Bowl Ultimate">
 <meta property="og:title" content="Retro Bowl Ultimate Free: Play Online">
 <meta property="og:description" content="play my career at any position from high school to the pros, run a coach mode dynasty, or hop in exhibition. FBS, FCS, D2, high school and NFL. free, no download">
 <meta property="og:url" content="https://holdenw53-ui.github.io/retro-bowl-modded/">
-<meta property="og:image" content="https://holdenw53-ui.github.io/retro-bowl-modded/assets/icons/rbu-icon-512.png">
+<meta property="og:image" content="https://holdenw53-ui.github.io/retro-bowl-modded/assets/images/homepage-menu.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Retro Bowl Ultimate icon">
+<meta property="og:image:alt" content="Retro Bowl Ultimate purple pixel-art football homepage">
 <meta property="og:locale" content="en_US">
 <meta property="og:updated_time" content="2026-12-24T03:00:00-05:00">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Retro Bowl Ultimate Free: Play Online">
 <meta name="twitter:description" content="play my career at any position from high school to the pros, run a coach mode dynasty, or hop in exhibition. FBS, FCS, D2, high school and NFL. free, no download">
-<meta name="twitter:image" content="https://holdenw53-ui.github.io/retro-bowl-modded/assets/icons/rbu-icon-512.png">
-<meta name="twitter:image:alt" content="Retro Bowl Ultimate icon">
+<meta name="twitter:image" content="https://holdenw53-ui.github.io/retro-bowl-modded/assets/images/homepage-menu.png">
+<meta name="twitter:image:alt" content="Retro Bowl Ultimate purple pixel-art football homepage">
 
-<meta name="theme-color" content="#0b3069">
+<meta name="theme-color" content="#180b3b">
 <meta name="application-name" content="Retro Bowl Ultimate">
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
@@ -46,6 +46,7 @@
 <link rel="apple-touch-icon" href="assets/icons/rbu-apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/homepage-menu.png" as="image">
 <link rel="stylesheet" href="assets/css/site.css">
 
 <script type="application/ld+json">
@@ -83,7 +84,7 @@
       "isPartOf": {
         "@id": "https://holdenw53-ui.github.io/retro-bowl-modded/#website"
       },
-      "primaryImageOfPage": "https://holdenw53-ui.github.io/retro-bowl-modded/assets/icons/rbu-icon-512.png",
+      "primaryImageOfPage": "https://holdenw53-ui.github.io/retro-bowl-modded/assets/images/homepage-menu.png",
       "about": {
         "@id": "https://holdenw53-ui.github.io/retro-bowl-modded/#game"
       }
@@ -98,7 +99,7 @@
       ],
       "description": "play my career at any position from high school to the pros, run a coach mode dynasty, or hop in exhibition. FBS, FCS, D2, high school and NFL. free, no download",
       "url": "https://holdenw53-ui.github.io/retro-bowl-modded/",
-      "image": "https://holdenw53-ui.github.io/retro-bowl-modded/assets/icons/rbu-icon-512.png",
+      "image": "https://holdenw53-ui.github.io/retro-bowl-modded/assets/images/homepage-menu.png",
       "genre": [
         "Sports",
         "Football"
@@ -139,13 +140,16 @@
 
 <main>
   <section class="hero" id="play">
-    <div class="hero-copy">
-      <p class="eyebrow"><span></span> Every level. One game.</p>
-      <h1>Build your<br><em>football legacy.</em></h1>
-      <p class="lede">Take the field in an expanded Retro Bowl experience with high school, college, FBS, FCS, and NFL football.</p>
+    <div class="game-intro">
+      <div>
+        <p class="eyebrow"><span></span> Your season starts here</p>
+        <h1>Retro Bowl <em>Ultimate</em></h1>
+        <p>Take the field. Build a dynasty. Make your own football story.</p>
+      </div>
+      <a class="intro-link" href="#modes">Explore game modes <span aria-hidden="true">→</span></a>
     </div>
 
-    <div class="game-shell">
+    <div class="game-shell" id="game">
       <div class="game-toolbar">
         <div class="live-title"><span class="live-dot"></span><strong>Retro Bowl Ultimate</strong></div>
         <div class="game-actions">
@@ -167,6 +171,18 @@
     </div>
     <p class="install-tip" id="install-tip" hidden>On iPhone? Tap Share, then Add to Home Screen to play it like an app.</p>
     <p class="notice" id="notice" role="status" hidden></p>
+  </section>
+
+  <section class="home-feature" aria-labelledby="home-feature-title">
+    <div class="home-feature-copy">
+      <p class="eyebrow"><span></span> Under the lights</p>
+      <h2 id="home-feature-title">Your game.<br><em>Your legacy.</em></h2>
+      <p>From the opening kickoff to championship glory, every season is yours to write.</p>
+      <a class="feature-button" href="#game">Play now <span aria-hidden="true">→</span></a>
+    </div>
+    <a class="home-art" href="#game" aria-label="Play Retro Bowl Ultimate">
+      <img src="assets/images/homepage-menu.png" alt="Retro Bowl Ultimate game menu" width="1672" height="941">
+    </a>
   </section>
 
   <section class="modes" id="modes">

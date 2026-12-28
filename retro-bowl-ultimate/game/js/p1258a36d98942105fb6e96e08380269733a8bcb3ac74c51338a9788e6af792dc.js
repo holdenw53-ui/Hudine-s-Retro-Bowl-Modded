@@ -88,15 +88,16 @@
     };
   });
 
-  // How big a program is, on the same 0-5 star scale as a prospect: its
-  // level (D2, FCS, G5, Power) sets the band and its strength inside that
-  // level sets the spot in the band. Raw team ratings aren't tiered across
-  // levels (a strong D2 roster rates above most FCS ones), so levels first.
-  var BANDS = [[0.5, 1.6], [1.2, 2.6], [2.2, 3.8], [3.2, 5]];
+  // Keep the existing program bands for D2, FCS, G5, and Power; D3 gets its
+  // own lower band because its conference IDs otherwise fall into the D2 tier.
+  var D3_FIRST = 459, D3_LAST = 702;
+  var BANDS = [[0.1, 0.49], [0.5, 1.6], [1.2, 2.6], [2.2, 3.8], [3.2, 5]];
   function programStars(m) {
-    var byLevel = [[], [], [], []], out = {};
+    var byLevel = [[], [], [], [], []], out = {};
     var level = function (t) {
-      try { return root.RBC27Conferences.level(Number(C.get(t, 'conference')), Number(C.get(t, 'uid'))); } catch (_) { return 1; }
+      var uid = Number(C.get(t, 'uid'));
+      if (uid >= D3_FIRST && uid <= D3_LAST) return 0;
+      try { return 1 + root.RBC27Conferences.level(Number(C.get(t, 'conference')), uid); } catch (_) { return 2; }
     };
     for (var i = 0; i < root.ds_list_size(m.gmlteamlist); i++) {
       var t = root.ds_list_find_value(m.gmlteamlist, i), uid = Number(C.get(t, 'uid'));
@@ -106,7 +107,7 @@
         strength = Number(root.gml_Script_s_get_team_offense_with_reputation_boost(m, m, t)) +
           Number(root.gml_Script_s_get_team_defense_with_reputation_boost(m, m, t));
       } catch (_) {}
-      var l = Math.max(0, Math.min(3, Number(level(t)) || 0));
+      var l = Math.max(0, Math.min(4, Number(level(t)) || 0));
       byLevel[l].push({uid: uid, strength: strength});
     }
     byLevel.forEach(function (list, l) {

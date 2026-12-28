@@ -121,9 +121,12 @@ if(typeof root.gml_Script_s_competitions_status_update==="function"){
     if(master&&master.rbHS){
       for(var tier=3;tier<=master.rbHS.classes.length;tier++)
         root.gml_Script_s_subdivision_update_rankings(inst,other,tier);
-    }else if(master&&master.gmlco_mode&&master.gmlteamlist&&master.gmlsubdiv_data[3]){
-      try{root.gml_Script_s_subdivision_update_rankings(inst,other,3);}
-      catch(e){console.warn("[D2] Rankings update deferred",e);}
+    }else if(master&&master.gmlco_mode&&master.gmlteamlist){
+      [3,4].forEach(function(tier){
+        if(!master.gmlsubdiv_data[tier])return;
+        try{root.gml_Script_s_subdivision_update_rankings(inst,other,tier);}
+        catch(e){console.warn("["+(tier===4?"D3":"D2")+"] Rankings update deferred",e);}
+      });
     }
     return origStatus.apply(this,arguments);
   });
@@ -138,7 +141,7 @@ if(typeof root.gml_Script_s_subdivision_update_rankings==="function"){
 if(typeof root.gml_Script_s_co_subdivision_init==="function"){
   var originalD2Panel=root.gml_Script_s_co_subdivision_init;
   replace("gml_Script_s_co_subdivision_init",function(inst,other){
-    if(Number(inst&&inst.gml_tier)===3)ensureRankings(inst,other);
+    if(Number(inst&&inst.gml_tier)===3||Number(inst&&inst.gml_tier)===4)ensureRankings(inst,other);
     return originalD2Panel.apply(this,arguments);
   });
 }
@@ -160,7 +163,8 @@ if(typeof root.gml_Script_s_competition_pool_team==="function"){
     var count=Number(root.ds_list_size(fixtures))||0;
     for(var k=0;k<wanted.length;k++){
       var cid=wanted[k],champion=-1;
-      if(!Number.isInteger(cid)||cid<4101||cid>4104)continue;
+      var d2=cid>=4101&&cid<=4104,d3=cid>=4201&&cid<=4204;
+      if(!Number.isInteger(cid)||(!d2&&!d3))continue;
       for(var i=0;i<count;i++){
         var fix=root.ds_list_find_value(fixtures,i);
         if(!fix||Number(root.ds_map_find_value(fix,"cid"))!==cid||
@@ -188,7 +192,10 @@ root.RBC27D2CompatibilityStats=function(){
     var master=root.yyInst(null,null,root.global.gmlg_m);
     return {rankings:!!(master.gmlsubdiv_data&&master.gmlsubdiv_data[3]),
       customData:!!(master.gmlcustom_data&&master.gmlcustom_data.gmlsubdivisions&&
-        master.gmlcustom_data.gmlsubdivisions[3])};
+        master.gmlcustom_data.gmlsubdivisions[3]),
+      d3Rankings:!!(master.gmlsubdiv_data&&master.gmlsubdiv_data[4]),
+      d3CustomData:!!(master.gmlcustom_data&&master.gmlcustom_data.gmlsubdivisions&&
+        master.gmlcustom_data.gmlsubdivisions[4])};
   }catch(e){return {error:String(e)};}
 };
 })(typeof window!=="undefined"?window:null);

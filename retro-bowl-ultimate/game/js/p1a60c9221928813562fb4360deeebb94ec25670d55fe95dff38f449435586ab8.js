@@ -329,7 +329,8 @@
   // How far the season went, on the postseason ladder (see POST) and the
   // conference ladder (see CONF). Playoff games: the CFP (cat r1/qf/sf/f
   // below competition 4000; with a 4-team field the other New Year's bowls
-  // are cat 'b'), the FCS bracket (4000) and the D2 bracket (4100-4104).
+  // are cat 'b'), the FCS bracket (4000), the D2 bracket (4100-4104), and
+  // the D3 bracket (4200-4204).
   // FCS/D2 rounds count down to the final in the mid ("1.01" = final).
   function postseason(m) {
     var last = num(m.gmllast_week_regular, 99), post = 0, cc = 0;
@@ -340,12 +341,12 @@
         return;
       }
       var fbs = g.cid >= 1000 && g.cid < 4000 && /^(r1|qf|sf|f)$/.test(g.cat);
-      var lower = g.cid === 4000 || (g.cid >= 4100 && g.cid <= 4104);
+      var lower = g.cid === 4000 || (g.cid >= 4100 && g.cid <= 4104) || (g.cid >= 4200 && g.cid <= 4204);
       var round = parseInt(g.mid, 10);
       if (g.cat === 'cc' || (g.cid >= 6000 && g.cid <= 7103)) { cc = Math.max(cc, g.won ? 4 : 3); return; }
       if (fbs || lower) {
-        var final = fbs ? g.cat === 'f' : (g.cid === 4000 || g.cid === 4100) && round === 1;
-        var semi = fbs ? g.cat === 'sf' : (g.cid === 4000 || g.cid === 4100) && round === 2;
+        var final = fbs ? g.cat === 'f' : (g.cid === 4000 || g.cid === 4100 || g.cid === 4200) && round === 1;
+        var semi = fbs ? g.cat === 'sf' : (g.cid === 4000 || g.cid === 4100 || g.cid === 4200) && round === 2;
         post = Math.max(post, final ? (g.won ? 7 : 6) : semi ? 5 : g.won ? 4 : 3);
       } else if (g.cat === 'b' || g.cid === 4001 || (g.cid >= 5000 && g.cid < 6000)) post = Math.max(post, g.won ? 2 : 1);
     });

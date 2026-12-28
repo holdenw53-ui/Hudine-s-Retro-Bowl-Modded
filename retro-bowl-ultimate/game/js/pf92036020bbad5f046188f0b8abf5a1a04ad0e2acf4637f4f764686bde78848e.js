@@ -1,4 +1,4 @@
-/* Native third college tab (D2) in career, Exhibition, team browsing and
+/* Native extra college tabs (D2/D3) in career, Exhibition, team browsing and
  * League screens. Reuses GameMaker button assets and click callbacks. */
 (function(root){
 "use strict";
@@ -42,35 +42,43 @@ function create(inst,other,x,ctor,text,action){
 }
 function color(d2,tier){
   if(d2&&root.global){
-    d2.gmlcolour=Number(tier)===3?root.global.gmlc_primary:root.global.gmlc_background;
+    d2.gmlcolour=Number(d2.gmltier)===Number(tier)?root.global.gmlc_primary:root.global.gmlc_background;
   }
 }
 function show(inst,other,visible){
   // Native callbacks run on the button instance, not necessarily the room.
   var room=instance(inst,other,root.global&&root.global.gmlrm)||inst;
-  var b=instance(inst,other,room&&room.gmlbtn_d2);
-  if(b)b.visible=!!visible;
+  [room&&room.gmlbtn_d2,room&&room.gmlbtn_d3].forEach(function(handle){
+    var b=instance(inst,other,handle);
+    if(b)b.visible=!!visible;
+  });
 }
 function chooseInit(inst,other){
   var major=instance(inst,other,inst.gmlbtn_major);
   var minor=instance(inst,other,inst.gmlbtn_minor);
-  if(!major||!minor||inst.gmlbtn_d2)return;
-  // Three 100px native buttons fit in the 480px GameMaker UI.
-  major.x=80;minor.x=190;
-  var b=create(inst,other,300,
+  if(!major||!minor||inst.gmlbtn_d2||inst.gmlbtn_d3)return;
+  major.x=20;minor.x=135;
+  var b=create(inst,other,250,
     "gml_Script____struct___183_s_rm_choose_team_co_init_gml_GlobalScript_s_college_choose_team",
     "D2",102393);
   var d2=instance(inst,other,b);
   if(!d2){console.warn("[RBC27 D2] Could not create team-select D2 tab");return;}
   d2.gmlrbcD2=true;d2.visible=true;
   inst.gmlbtn_d2=b;color(d2,inst.gmltier);
+  var d3Button=create(inst,other,365,
+    "gml_Script____struct___183_s_rm_choose_team_co_init_gml_GlobalScript_s_college_choose_team",
+    "D3",102393);
+  var d3=instance(inst,other,d3Button);
+  if(!d3){console.warn("[RBC27 D3] Could not create team-select D3 tab");return;}
+  d3.gmlrbcD3=true;d3.gmltier=4;d3.visible=true;
+  inst.gmlbtn_d3=d3Button;color(d3,inst.gmltier);
 }
 if(typeof root.gml_Script_s_btn_minor==="function"){
   var originalMinor=root.gml_Script_s_btn_minor;
   register("gml_Script_s_btn_minor",function(inst,other){
-    if(inst&&inst.gmlrbcD2){
+    if(inst&&(inst.gmlrbcD2||inst.gmlrbcD3)){
       var room=instance(inst,other,root.global&&root.global.gmlrm);
-      if(room){room.gmltier=3;
+      if(room){room.gmltier=inst.gmlrbcD3?4:3;
         return root.gml_Script_s_choose_team_refresh_subdivision(inst,other);}
     }
     return originalMinor.apply(this,arguments);
@@ -90,6 +98,7 @@ if(typeof root.gml_Script_s_refresh_main_sections_buttons==="function"){
     var result=originalButtons.apply(this,arguments);
     var room=instance(inst,other,root.global&&root.global.gmlrm)||inst;
     color(instance(inst,other,room&&room.gmlbtn_d2),room&&room.gmltier);
+    color(instance(inst,other,room&&room.gmlbtn_d3),room&&room.gmltier);
     return result;
   });
 }
@@ -117,6 +126,18 @@ if(typeof root.gml_Script_s_choose_team_subdivision_mode==="function"){
 // used for individual teams or other subdivisions.
 function layoutD2Conferences(inst,other,buttons,tier){
   var room=instance(inst,other,root.global&&root.global.gmlrm)||inst;
+  if(Number(tier)===4&&Array.isArray(buttons)){
+    var perRow=6,width=72,startX=4,gapX=78,startY=68,gapY=34;
+    for(var j=0;j<buttons.length;j++){
+      var d3btn=instance(inst,other,buttons[j]);
+      if(!d3btn)continue;
+      d3btn.x=startX+(j%perRow)*gapX;
+      d3btn.y=startY+Math.floor(j/perRow)*gapY;
+      d3btn.image_xscale=width/32;
+      if(typeof d3btn.image_yscale==="number")d3btn.image_yscale=1;
+    }
+    return buttons;
+  }
   if(!room||Number(tier)!==3||!Array.isArray(buttons))return buttons;
   var perRow=5,width=88,startX=8,gapX=95,startY=69,gapY=34;
   for(var i=0;i<buttons.length;i++){
@@ -234,7 +255,7 @@ if(typeof root.gml_Script_draw_hd_text_ext==="function"){
     }finally{root.draw_set_valign(oldV);}
   });
 }
-// League browser: four tabs (My Conference, FBS, FCS, D2).
+// League browser: My Conference, FBS, FCS, D2 and D3.
 if(typeof root.gml_Script_s_rm_league_co_init==="function"){
   var originalLeague=root.gml_Script_s_rm_league_co_init;
   register("gml_Script_s_rm_league_co_init",function(inst,other){
@@ -242,19 +263,23 @@ if(typeof root.gml_Script_s_rm_league_co_init==="function"){
     var ours=instance(inst,other,inst&&inst.gmlb_ours),
       major=instance(inst,other,inst&&inst.gmlb_major),
       minor=instance(inst,other,inst&&inst.gmlb_minor);
-    if(!major||!minor||inst.gmlb_d2)return result;
+    if(!major||!minor||inst.gmlb_d2||inst.gmlb_d3)return result;
     var mode=Number(inst.gmlmode),x=300,ctor=
       "gml_Script____struct___13_s_rm_league_co_init_gml_GlobalScript_s_college_league";
     if(mode===0){
       if(!ours)return result;
-      ours.x=30;major.x=135;minor.x=240;x=345;
+      ours.x=0;major.x=96;minor.x=192;x=288;
       ctor="gml_Script____struct___9_s_rm_league_co_init_gml_GlobalScript_s_college_league";
     }else if(mode===1){
-      major.x=80;minor.x=190;
+      major.x=20;minor.x=135;x=250;
     }else return result;
     var b=create(inst,other,x,ctor,"D2",100054);
     var d2=instance(inst,other,b);
     if(d2){d2.gmltier=3;inst.gmlb_d2=b;color(d2,inst.gmltier);}
+    var d3X=mode===0?384:365;
+    var d3Button=create(inst,other,d3X,ctor,"D3",100054);
+    var d3=instance(inst,other,d3Button);
+    if(d3){d3.gmltier=4;inst.gmlb_d3=d3Button;color(d3,inst.gmltier);}
     // GameMaker's conference-view initializer switches on only tiers 0,1,2;
     // opening D2 would otherwise leave the center of the league screen blank.
     var hs=root.RBC27HighSchoolDynasty, m=root.RBC27.master();
@@ -265,6 +290,7 @@ if(typeof root.gml_Script_s_rm_league_co_init==="function"){
       if(region)region.gmltext="REGION";
       // Keep native tier callbacks and a fixed width for any number of classes.
       if(ours)ours.rbHSFitLabel=true;
+      if(d3)d3.visible=false;
       [major,minor,d2].forEach(function(button,i){
         if(!button)return;
         button.rbHSFitLabel=true;
@@ -274,7 +300,7 @@ if(typeof root.gml_Script_s_rm_league_co_init==="function"){
         button.gmlcolour=Number(inst.gmltier)===id?root.global.gmlc_primary:root.global.gmlc_background;
       });
     }
-    if(mode===0&&(Number(inst.gmltier)===3||(m?.rbHS&&Number(inst.gmltier)>3))){
+    if(mode===0&&(Number(inst.gmltier)===3||Number(inst.gmltier)===4||(m?.rbHS&&Number(inst.gmltier)>4))){
       if(inst.gmlconf_chosen==null)inst.gmlconf_chosen=false;
       root.gml_Script_s_league_refresh_subdivision(inst,other);
     }
@@ -288,6 +314,8 @@ if(typeof root.gml_Script_s_league_refresh_subdivision==="function"){
     var room=instance(inst,other,root.global&&root.global.gmlrm)||inst;
     var d2=instance(inst,other,room&&room.gmlb_d2);
     if(d2){if(!root.RBC27.master()?.rbHS)color(d2,room.gmltier);d2.visible=!room.gmlconf_chosen;}
+    var d3=instance(inst,other,room&&room.gmlb_d3);
+    if(d3){if(!root.RBC27.master()?.rbHS)color(d3,room.gmltier);d3.visible=!room.gmlconf_chosen;}
     return result;
   });
 }

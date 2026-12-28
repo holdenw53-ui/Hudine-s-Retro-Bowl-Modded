@@ -82,10 +82,10 @@ var RBC27Schedule = (function buildScheduleModule() {
       (t.conference===24 ? 7:8) : ([4,16,17].indexOf(t.conference)!==-1 ? 9 : (t.conference===7?0:8)));
     if(t.conference===7||t.conference===38||t.conference===56)return 0;
     target=Math.min(target,n-1,t.target-1);
-    // An odd-sized FCS league cannot give every member an odd number of
+    // An odd-sized league cannot give every member an odd number of
     // conference games: the sum of team degrees would be odd. Drop the
     // league-wide target by one rather than shorting one arbitrary school.
-    if((t.tier===2||t.tier===3||t.balancedConference) && n%2!==0 && target%2!==0)target--;
+    if((t.tier===2||t.tier===3||t.tier===4||t.balancedConference) && n%2!==0 && target%2!==0)target--;
     return target;
   }
   function generate(input,season,saveSeed,options) {
@@ -98,9 +98,8 @@ var RBC27Schedule = (function buildScheduleModule() {
         tier:+x.tier,balancedConference:(options.changedConferences||[]).includes(+x.conference),
         games:0,confGames:0,fbsHome:0,home:0,fbsAway:0,
         fbsVisitors:0,fcsVisitors:0,d2Visitors:0,played:new Set(),money:0,p4Ooc:0,p4Visitors:0};
-      // RBC27 FCS standard: 12 every season, except Ivy League's 10.
-      // The FCS calendar no longer changes the roster game count.
-      t.target=(t.tier===3?11:(t.tier===1?12:(t.conference===24?10:12)))-
+      // Keep the existing division schedules while using a ten-game D3 slate.
+      t.target=(t.tier===4?10:(t.tier===3?11:(t.tier===1?12:(t.conference===24?10:12))))-
         (options.reducedTargets?Number(options.reducedTargets[t.id]||0):0);
       // The separate active Army–Navy game competition (ID 8000) already
       // supplies the twelfth game in Week 16; do not generate it twice.
@@ -166,6 +165,9 @@ var RBC27Schedule = (function buildScheduleModule() {
         if(lower&&lower.p4Visitors>=g6P4Max&&mode!=="annual"&&mode!=="contract"&&mode!=="repair")return false;
       }
       if(a.tier!==b.tier) {
+        // D3's regular season is intra-division; generic crossover rules
+        // must not create D3-vs-D1/FCS/D2 fixtures.
+        if(a.tier===4||b.tier===4)return false;
         // NCAA does not allow FBS-D2 fixtures. FCS-D2 games only occur in
         // explicitly chosen regional showcases, never in random OOC repairs.
         if(a.tier===3||b.tier===3)

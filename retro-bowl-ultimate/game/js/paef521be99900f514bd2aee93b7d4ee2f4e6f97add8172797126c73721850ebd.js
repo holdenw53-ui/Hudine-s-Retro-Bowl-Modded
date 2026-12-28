@@ -131,9 +131,9 @@
     var won = !!(a && a.coach), c = won ? a.coach : null;
     if (!c) { try { c = m && A && A.coachRace ? A.coachRace(m) : null; } catch (_) { c = null; } }
     var me = m ? num(m.gmlmyteam_id, -1) : -1, rows = [];
-    [1, 2, 3].forEach(function (d) {
+    [1, 2, 3, 4].forEach(function (d) {
       (c && c[d] || []).forEach(function (x, i) {
-        rows.push(row(won && i === 0 ? UI.stars(1) : String(i + 1), {n: x.school, school: ['', 'FBS', 'FCS', 'D2'][d], line: x.line, uid: x.uid},
+        rows.push(row(won && i === 0 ? UI.stars(1) : String(i + 1), {n: x.school, school: ['', 'FBS', 'FCS', 'D2', 'D3'][d], line: x.line, uid: x.uid},
           x.pts, true, Number(x.uid) === me));
       });
     });

@@ -31,9 +31,15 @@
   var ADJ={AL:'FL GA MS TN',AK:'',AZ:'CA CO NM NV UT',AR:'LA MS MO OK TN TX',CA:'AZ NV OR',CO:'AZ KS NE NM OK UT WY',CT:'MA NY RI',DE:'MD NJ PA',FL:'AL GA',GA:'AL FL NC SC TN',HI:'',ID:'MT NV OR UT WA WY',IL:'IA IN KY MO WI',IN:'IL KY MI OH',IA:'IL MN MO NE SD WI',KS:'CO MO NE OK',KY:'IL IN MO OH TN VA WV',LA:'AR MS TX',ME:'NH',MD:'DE PA VA WV DC',MA:'CT NH NY RI VT',MI:'IN OH WI',MN:'IA ND SD WI',MS:'AL AR LA TN',MO:'AR IA IL KS KY NE OK TN',MT:'ID ND SD WY',NE:'CO IA KS MO SD WY',NV:'AZ CA ID OR UT',NH:'MA ME VT',NJ:'DE NY PA',NM:'AZ CO OK TX UT',NY:'CT MA NJ PA VT',NC:'GA SC TN VA',ND:'MN MT SD',OH:'IN KY MI PA WV',OK:'AR CO KS MO NM TX',OR:'CA ID NV WA',PA:'DE MD NJ NY OH WV',RI:'CT MA',SC:'GA NC',SD:'IA MN MT ND NE WY',TN:'AL AR GA KY MO MS NC VA',TX:'AR LA NM OK',UT:'AZ CO ID NM NV WY',VT:'MA NH NY',VA:'KY MD NC TN WV DC',WA:'ID OR',WV:'KY MD OH PA VA',WI:'IA IL MI MN',WY:'CO ID MT NE SD UT',DC:'MD VA'};
   function localChance(stars) { return [0, .90, .75, .60, .35, .15][clamp(Math.round(stars),1,5)]; }
   // Level weights are per draw, not per school, so the number of teams in
-  // a division cannot drown out a recruit's natural level.
-  var LEVELS=[[0,0,0],[82,17,1],[40,53,7],[8,40,52],[1,12,87],[0,2,98]];
-  function division(sc) {return sc.level===0?0:sc.level===1?1:2;}
+  // a division cannot drown out a recruit's natural level. D3 has its own
+  // lowest tier instead of being mixed into D2 by conference level.
+  var D3_FIRST=459,D3_LAST=702;
+  var LEVELS=[[0,0,0,0],[70,14,1,15],[34,45,6,15],[7,34,44,15],[1,11,80,8],[0,2,95,3]];
+  function division(sc) {
+    var uid=Number(sc.uid);
+    if(uid>=D3_FIRST&&uid<=D3_LAST)return 0;
+    return sc.level===0?1:sc.level===1?2:3;
+  }
   function local(sc,state) {
     return !!(state && sc.state && (sc.state===state || (ADJ[state]||'').split(' ').includes(sc.state)));
   }
@@ -56,7 +62,7 @@
     for(var i=0;i<n;i++){
       var all=st.pool.filter(function(r){return !seen.has(r.uid);});
       if(!all.length)break;
-      var buckets=[0,1,2].filter(function(d){return all.some(function(r){return division(r)===d;});});
+      var buckets=[0,1,2,3].filter(function(d){return all.some(function(r){return division(r)===d;});});
       var tier=weighted(buckets,function(d){return levels[d];},rnd);
       if(tier===null)tier=buckets[Math.floor(rnd()*buckets.length)];
       var eligible=all.filter(function(r){return division(r)===tier;});
@@ -349,7 +355,7 @@
 
   var api = {WANTS: WANTS, start: start, week: week, simGame: simGame, seasonGrade: seasonGrade, signingDay: signingDay, walkOns: walkOns,
     projection:projection, pitch: pitch, match: match, visit: visit, nil: nil, discover:discover, localChance:localChance, committed:committed, commit:commit, canSign:canSign,
-    positions:POSITIONS.slice(),positionId:function(p){return POS_ID[position(p)];},depthAt:depthAt,isDefense:isDefense,statLine:statLine,performance:performance,develop:develop,simulateLine:simulateLine,lineText:lineText,totals:totals};
+    division:division,positions:POSITIONS.slice(),positionId:function(p){return POS_ID[position(p)];},depthAt:depthAt,isDefense:isDefense,statLine:statLine,performance:performance,develop:develop,simulateLine:simulateLine,lineText:lineText,totals:totals};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root && !root.RBC27CareerSenior) root.RBC27CareerSenior = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));
