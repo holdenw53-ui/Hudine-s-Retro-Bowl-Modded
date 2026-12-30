@@ -408,10 +408,17 @@
     return Array.isArray(teams) && teams.length>=2 &&
       !!highSchoolTeam(mapGet(teams[0],'uid')) && !!highSchoolTeam(mapGet(teams[1],'uid'));
   }
+  function d3Match(controller) {
+    const teams = controller?.gmlteam;
+    return !!window.RBC27D3Scorebug && Array.isArray(teams) && teams.length >= 2 &&
+      !highSchoolMatch(controller) && !proScorebug(controller) &&
+      window.RBC27D3Scorebug.isMatch(mapGet(teams[0], 'uid'), mapGet(teams[1], 'uid'));
+  }
   // Resolve the current match's style without writing the device's saved
   // SIMPLE/RBC27 option. Debug previews still take priority offline.
   function modeNativeStyle(controller) {
     if (!controller) return null;
+    if (d3Match(controller)) return 1;
     if (nflPreviewSelected()) return 1;
     const pro=proScorebug(controller);
     if (pro) return pro==='rb'?0:1;
@@ -474,27 +481,43 @@
     return canvas;
   }
 
+  const lookupLoaded = { base: false, d3: false };
+  let lookupLoading = false;
   async function loadLookup() {
+    if (lookupLoading) return;
+    lookupLoading = true;
     try {
-      const res = await fetch(ROOT + 'v2/lookup.csv', { cache: 'no-cache' });
-      if (!res.ok) throw Error('HTTP ' + res.status);
-      const lines = (await res.text()).replace(/^\uFEFF/, '').split(/\r?\n/).filter(x => x.trim());
-      if (!lines.length) return;
-      const header = lines.shift();
-      const delimiter = header.includes('\t') ? '\t' : ',';
-      const cols = splitDelimited(header, delimiter).map(x => x.trim().toLowerCase());
-      if (!cols.includes('uid')) throw Error('lookup.csv must contain a uid column');
-      state.rows.clear();
-      for (const line of lines) {
-        const cells = splitDelimited(line, delimiter);
-        const row = {};
-        cols.forEach((key, i) => { row[key] = str(cells[i]); });
-        if (row.uid) state.rows.set(row.uid, row);
+      for (const [key, file] of [['base', 'v2/lookup.csv'], ['d3', 'v2/d3/lookup.csv']]) {
+        if (lookupLoaded[key]) continue;
+        try {
+          const res = await fetch(ROOT + file, { cache: 'no-cache' });
+          if (!res.ok) throw Error('HTTP ' + res.status);
+          const lines = (await res.text()).replace(/^\uFEFF/, '').split(/\r?\n/).filter(x => x.trim());
+          if (!lines.length) throw Error('Empty lookup');
+          const header = lines.shift();
+          const delimiter = header.includes('\t') ? '\t' : ',';
+          const cols = splitDelimited(header, delimiter).map(x => x.trim().toLowerCase());
+          if (!cols.includes('uid')) throw Error('Missing uid column');
+          const rows = new Map();
+          for (const line of lines) {
+            const cells = splitDelimited(line, delimiter);
+            const row = {};
+            cols.forEach((name, i) => { row[name] = str(cells[i]); });
+            if (!row.uid) continue;
+            if (rows.has(row.uid) || state.rows.has(row.uid)) throw Error('Duplicate uid ' + row.uid);
+            if (key === 'd3' && (!/^\d+$/.test(row.uid) || Number(row.uid) < 459 || Number(row.uid) > 702))
+              throw Error('Invalid D3 uid ' + row.uid);
+            rows.set(row.uid, row);
+          }
+          if (!rows.size) throw Error('No team rows');
+          for (const [uid, row] of rows) state.rows.set(uid, row);
+          lookupLoaded[key] = true;
+          log('Loaded', rows.size, 'team rows from', file);
+          state.matchup = '';
+          tick();
+        } catch (err) { warn('Cannot read ' + file + ':', err); }
       }
-      log('Loaded', state.rows.size, 'team rows.');
-      state.matchup = '';
-      tick();
-    } catch (err) { warn('Cannot read lookup.csv:', err); }
+    } finally { lookupLoading = false; }
   }
 
   // School networks and weak Wi-Fi drop or stall the odd request. Without a
@@ -959,7 +982,7 @@
     // atlas, and probing those names caused spurious 404s on every kickoff.
     const filename = str(info.logo).replace(/\\/g, '/')
       .replace(/^\/?(?:html5game\/)?logos\//i, '');
-    return /^(?:d2\/)?[a-z0-9][a-z0-9._ &'()-]*\.(?:png|webp)$/i.test(filename) &&
+    return /^(?:(?:d2|d3)\/)?[a-z0-9][a-z0-9._ &'()-]*\.(?:png|webp)$/i.test(filename) &&
       !filename.includes('..') ? [filename] : [];
   }
   const matchLogoCache = new Map();
@@ -1299,6 +1322,7 @@
       isSecBroadcastTeam(teams[0]) && isSecBroadcastTeam(teams[1]);
   }
   function selectedScorebug(controller, manager = instance(0x00000062)) {
+    if (d3Match(controller)) return 'd3';
     if (!artFolders) return proScorebug(controller) ? 'nflnbc' : 'nbc';
     const forced = str(state.forcedScorebug).toLowerCase();
     const nfl=window.RBC27H2HGameplay?.nflScorebug;
@@ -3552,7 +3576,11 @@
   function draw(now = performance.now()) {
     if (!state.element || !state.ctx || !state.current) return;
     const selected = str(state.current.scorebug).toLowerCase();
-    if (selected === 'cfp') {
+    if (selected === 'd3') {
+      window.RBC27D3Scorebug.draw(state, {
+        colors: [state.current.away, state.current.home].map(collegePanelColor), drawLogo
+      });
+    } else if (selected === 'cfp') {
       if (!state.cfp.loaded) return;
       advanceScoreRolls(now);
       cfp.draw(state, now, {makeCanvas, rgb, font, drawText, drawLogo, drawScore});
@@ -3581,6 +3609,7 @@
 
   function getVisibleSize() {
     const selected = str(state.current?.scorebug).toLowerCase();
+    if (selected === 'd3') return window.RBC27D3Scorebug.size;
     if (selected === 'cfp') return cfp.size;
     if (selected === 'tnt') return tnt.size;
     if (selected === 'usa') return usa.size;
@@ -3653,7 +3682,7 @@
     const panelScale = panelHeight ? RENDER_H / panelHeight : 1;
     const fitWidth = panelHeight ? NFL_RENDER_W : nativeWidth;
     let scale = Math.min(panelScale, rect.width / nativeWidth);
-    if (isTNT || isFCS) {
+    if (isTNT || isFCS || state.current.scorebug === 'd3') {
       // Wide college strips need room for both school names.
       scale=Math.min(1, usableWidth*.76/nativeWidth, usableHeight*.12/nativeHeight);
     } else if (touchMobile) {
@@ -3712,7 +3741,7 @@
     const selectedStyle = str(state.current.scorebug).toLowerCase();
     if (selectedStyle !== 'cfp') state.cfp.fade = null;
     if (!possessionStripStyle(selectedStyle) || state.possessionStrip?.style!==selectedStyle) state.possessionStrip=null;
-    if (!fcsStyle(selectedStyle) && !['cw', 'abc', 'espn', 'fox', 'cbs', 'nbc', 'nflespn', 'nflfox', 'nflnbc', 'nfltnf', 'nflnetflix', 'cfp', 'tnt', 'usa'].includes(selectedStyle)) {
+    if (!fcsStyle(selectedStyle) && !['d3', 'cw', 'abc', 'espn', 'fox', 'cbs', 'nbc', 'nflespn', 'nflfox', 'nflnbc', 'nfltnf', 'nflnetflix', 'cfp', 'tnt', 'usa'].includes(selectedStyle)) {
       state.element.style.display = 'none';
       trackScoreChanges(state.current, performance.now());
       return;
@@ -3795,7 +3824,7 @@
       scorebugFontsPromise = loadFonts();
     }
     // A team table that failed to download gets another go, not never.
-    if (!state.rows.size && performance.now() - lookupTried > 5000) {
+    if ((!lookupLoaded.base || !lookupLoaded.d3) && !lookupLoading && performance.now() - lookupTried > 5000) {
       lookupTried = performance.now();
       scorebugLookupPromise = loadLookup();
     }
@@ -3844,7 +3873,8 @@
     startAssetsFor(selected);
     await Promise.all([scorebugLookupPromise, scorebugFontsPromise,
       scorebugStylePromises.get(selected)]);
-    if (!nfl && !state.rows.size) {
+    if (!nfl && (!lookupLoaded.base ||
+        [awayUid, homeUid].some(uid => Number(uid) >= 459 && Number(uid) <= 702 && !lookupLoaded.d3))) {
       // Transient lookup failure must not be cached for an entire match.
       scorebugLookupPromise = loadLookup();
       await scorebugLookupPromise;
